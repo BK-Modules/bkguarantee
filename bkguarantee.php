@@ -62,6 +62,8 @@ class BkGuarantee extends Module
 
     public function install()
     {
+        BkGuaranteeLogger::moveLegacyLog();
+
         if (!parent::install()) {
             return false;
         }
