@@ -322,10 +322,6 @@
         <source>ID</source>
         <target>ID</target>
       </trans-unit>
-      <trans-unit id="cdd46e2b61671f996b088f7a3c714ad9">
-        <source>Leave it empty to use the MPN of each product. A rule covering several models needs it empty, or they would all claim the same one.</source>
-        <target>Lascialo vuoto per usare l’MPN di ogni prodotto. Una regola che copre più modelli lo richiede vuoto, altrimenti dichiarerebbero tutti lo stesso.</target>
-      </trans-unit>
       <trans-unit id="f51b44eafff2b8f798c9d95c5662ebfa">
         <source>Leave it empty to use the brand of each product.</source>
         <target>Lascialo vuoto per usare la marca di ogni prodotto.</target>
@@ -989,6 +985,142 @@
       <trans-unit id="f27a80d684e279e2727a123e7690799a">
         <source>This version of PrestaShop does not let modules attach files to its emails: the notice travels in the body of the email, as an image and as a link to the official file.</source>
         <target>Questa versione di PrestaShop non consente ai moduli di allegare file alle sue e-mail: l’avviso viaggia nel corpo dell’e-mail, come immagine e come link al file ufficiale.</target>
+      </trans-unit>
+      <trans-unit id="561680f7db85ee72b29a909a34fdbcfd">
+        <source>Leave it empty to use the MPN of each combination, or of the product when the combination has none. A rule covering several models needs it empty, or they would all claim the same one.</source>
+        <target>Lascialo vuoto per usare l’MPN di ogni combinazione o, se non ce l’ha, quello del prodotto. Una regola che copre più modelli lo richiede vuoto, altrimenti dichiarerebbero tutti lo stesso.</target>
+      </trans-unit>
+      <trans-unit id="0cbaa2e51f61a4141f2c806ff93dc67f">
+        <source>Specific combinations</source>
+        <target>Combinazioni specifiche</target>
+      </trans-unit>
+      <trans-unit id="b9208b03bcc9eb4a336258dcdcb66207">
+        <source>Combinations</source>
+        <target>Combinazioni</target>
+      </trans-unit>
+      <trans-unit id="f47bc990cd95c10ee03b84320483fa8e">
+        <source>For a variant that is another model or has another guarantee, for example the 1 TB version with its own part number. A combination rule only sets the GARAN label and wins over the rule of its product.</source>
+        <target>Per una variante che è un altro modello o ha un’altra garanzia, per esempio la versione da 1 TB con il suo codice produttore. Una regola di combinazioni fissa solo l’etichetta GARAN e prevale sulla regola del suo prodotto.</target>
+      </trans-unit>
+      <trans-unit id="3a6237857dbb52fade9097d4c60962d8">
+        <source>Type a product name, a combination or a reference</source>
+        <target>Scrivi il nome di un prodotto, una combinazione o un riferimento</target>
+      </trans-unit>
+      <trans-unit id="2f2dbcb0eb15b1bc3b1222eb02d1e469">
+        <source>A combination rule only sets the GARAN label. Put software updates and repair in a product, brand or category rule.</source>
+        <target>Una regola di combinazioni fissa solo l’etichetta GARAN. Aggiornamenti software e riparazione vanno in una regola di prodotto, marca o categoria.</target>
+      </trans-unit>
+      <trans-unit id="9cb2034f7cfc4db881b42aad562d5894">
+        <source>A combination rule needs GARAN years.</source>
+        <target>Una regola di combinazioni ha bisogno degli anni GARAN.</target>
+      </trans-unit>
+      <trans-unit id="cd8e6ba6d0f26b1aad4fe6b7f5eef698">
+        <source>Proof for each order</source>
+        <target>La prova di ogni ordine</target>
+      </trans-unit>
+      <trans-unit id="f2ade942e32b75e5b0a987aa6d01a674">
+        <source>Each order keeps what the customer saw about the guarantee when buying: the official notice file, where it appeared, the GARAN label and the software updates and repair information. You will find it on the order page, ready to download if the customer makes a claim.</source>
+        <target>Ogni ordine conserva ciò che il cliente ha visto della garanzia al momento dell’acquisto: il file ufficiale dell’avviso, dove compariva, l’etichetta GARAN e le informazioni su aggiornamenti software e riparazione. Lo trovi nella pagina dell’ordine, pronto da scaricare se il cliente fa un reclamo.</target>
+      </trans-unit>
+      <trans-unit id="8bbffffca6b7a96a3d1704706ff506df">
+        <source>Download all records (CSV)</source>
+        <target>Scarica tutte le registrazioni (CSV)</target>
+      </trans-unit>
+      <trans-unit id="165646bd9ab137bda66b9f4c34c01e60">
+        <source>Guarantee information shown to the customer</source>
+        <target>Informazioni sulla garanzia mostrate al cliente</target>
+      </trans-unit>
+      <trans-unit id="9c3419f2c910c9558729414e2ef28cfd">
+        <source>This order has no record. Orders placed before version 1.4.0 of the module, or while it was uninstalled, have none.</source>
+        <target>Questo ordine non ha registrazione. Non ce l’hanno gli ordini fatti prima della versione 1.4.0 del modulo né quelli fatti con il modulo disinstallato.</target>
+      </trans-unit>
+      <trans-unit id="61473bf2a50d980b5e774998d2a42beb">
+        <source>Saved when the order was placed. Keep it as proof if the customer makes a claim.</source>
+        <target>Salvato al momento dell’ordine. Conservalo come prova se il cliente fa un reclamo.</target>
+      </trans-unit>
+      <trans-unit id="9b32eeae839d7977eb3bf424420dee96">
+        <source>EU harmonised notice</source>
+        <target>Avviso armonizzato UE</target>
+      </trans-unit>
+      <trans-unit id="012500212001149a5a5e29822bc3fc5c">
+        <source>Official file</source>
+        <target>File ufficiale</target>
+      </trans-unit>
+      <trans-unit id="48c035ff8acac859fdd5e74eef80b71e">
+        <source>View it</source>
+        <target>Vederlo</target>
+      </trans-unit>
+      <trans-unit id="0f2c39f5d560a3336069b5d5ff3180a1">
+        <source>The module now serves a different file. The fingerprint below identifies the one this customer saw.</source>
+        <target>Il modulo ora serve un altro file. L’impronta qui sotto identifica quello che ha visto questo cliente.</target>
+      </trans-unit>
+      <trans-unit id="c1f33de855fc691806ea86fc4492b5f8">
+        <source>Not shown</source>
+        <target>Non mostrato</target>
+      </trans-unit>
+      <trans-unit id="3fa171a1627b3c16dffceaca0e2c3b7a">
+        <source>Shown to the customer</source>
+        <target>Mostrato al cliente</target>
+      </trans-unit>
+      <trans-unit id="9ca926d48dce94258d34618658c6eb4f">
+        <source>Nothing was shown to this customer</source>
+        <target>A questo cliente non è stato mostrato nulla</target>
+      </trans-unit>
+      <trans-unit id="b1c1d84a65180d5912b2dee38a48d6b5">
+        <source>Module version</source>
+        <target>Versione del modulo</target>
+      </trans-unit>
+      <trans-unit id="4f8c27a0ec94806d7dce0f78e3d24fef">
+        <source>Saved on</source>
+        <target>Salvato il</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target>Prodotto</target>
+      </trans-unit>
+      <trans-unit id="a7229d53fd884d6ff7ed36f861b187a6">
+        <source>Notice on the product page</source>
+        <target>Avviso nella scheda prodotto</target>
+      </trans-unit>
+      <trans-unit id="7257a98c4a70d26b478dfa28c48d6794">
+        <source>Software updates and repair</source>
+        <target>Aggiornamenti software e riparazione</target>
+      </trans-unit>
+      <trans-unit id="7af30973563d3f59d64db47f64f83152">
+        <source>%years% years</source>
+        <target>%years% anni</target>
+      </trans-unit>
+      <trans-unit id="61b8c35897f3cd6a404971915d37630b">
+        <source>Download this record (CSV)</source>
+        <target>Scarica questa registrazione (CSV)</target>
+      </trans-unit>
+      <trans-unit id="61b963b47d1ff667e335af5ab7590cab">
+        <source>EU notice on the product page</source>
+        <target>Avviso UE nella scheda prodotto</target>
+      </trans-unit>
+      <trans-unit id="45b3c4f5985c243ae49fb99aed8bd39c">
+        <source>EU notice at checkout</source>
+        <target>Avviso UE nel checkout</target>
+      </trans-unit>
+      <trans-unit id="cdddcb4a33376e4b4944c5a7c77fef2b">
+        <source>GARAN label on the product page</source>
+        <target>Etichetta GARAN nella scheda prodotto</target>
+      </trans-unit>
+      <trans-unit id="9641e3fd70ff78e271b50ce9da5cd09a">
+        <source>GARAN label just before the order button</source>
+        <target>Etichetta GARAN subito prima del pulsante d’ordine</target>
+      </trans-unit>
+      <trans-unit id="5cddab7e16fdec1146b383608d4f8a81">
+        <source>Software updates and repair on the product page</source>
+        <target>Aggiornamenti software e riparazione nella scheda prodotto</target>
+      </trans-unit>
+      <trans-unit id="2110cc82e14aa2e01a605307eeae3612">
+        <source>EU notice in the order confirmation email</source>
+        <target>Avviso UE nell’email di conferma dell’ordine</target>
+      </trans-unit>
+      <trans-unit id="0f414257d23a009754d4ebb620fa23a2">
+        <source>Notice and GARAN labels attached to the order confirmation email</source>
+        <target>Avviso ed etichette GARAN allegati all’email di conferma dell’ordine</target>
       </trans-unit>
     </body>
   </file>

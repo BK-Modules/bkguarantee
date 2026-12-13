@@ -35,7 +35,7 @@ class BkGuarantee extends Module
     {
         $this->name = 'bkguarantee';
         $this->tab = 'front_office_features';
-        $this->version = '1.3.0';
+        $this->version = '1.4.0';
         $this->author = 'BK Modules';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -70,7 +70,7 @@ class BkGuarantee extends Module
 
         $this->registerHooks();
 
-        if (!BkGuaranteeRule::installTable()) {
+        if (!BkGuaranteeRule::installTable() || !BkGuaranteeOrderRecord::installTables()) {
             return false;
         }
 
@@ -99,6 +99,8 @@ class BkGuarantee extends Module
 
         BkGuaranteeTabsInstaller::uninstall();
         BkGuaranteeRule::uninstallTable();
+        // El registro de lo que vio cada cliente al comprar se queda: es la prueba ante una
+        // reclamación y tiene que sobrevivir al módulo (BkGuaranteeOrderRecord).
         BkGuaranteeConfig::uninstallKeys();
         BkGuaranteeLogger::confirmation('Módulo desinstalado');
 
@@ -266,6 +268,13 @@ class BkGuarantee extends Module
                 ['position' => 'bottom', 'priority' => 150, 'version' => $this->assetVersion('views/js/garan.js')]
             );
         }
+        if (BkGuaranteeConfig::isOn(BkGuaranteeConfig::GARAN_ON)) {
+            $this->context->controller->registerJavascript(
+                'bkguarantee-combination',
+                'modules/' . $this->name . '/views/js/combination.js',
+                ['position' => 'bottom', 'priority' => 150, 'version' => $this->assetVersion('views/js/combination.js')]
+            );
+        }
     }
 
     /**
@@ -283,6 +292,9 @@ class BkGuarantee extends Module
         $this->context->controller->addCSS($this->assetUrl('views/css/front-ps16.css'), 'all', null, false);
         if (BkGuaranteeConfig::isOn(BkGuaranteeConfig::GARAN_NESTED)) {
             $this->context->controller->addJS($this->assetUrl('views/js/garan.js'), false);
+        }
+        if (BkGuaranteeConfig::isOn(BkGuaranteeConfig::GARAN_ON)) {
+            $this->context->controller->addJS($this->assetUrl('views/js/combination.js'), false);
         }
     }
 
@@ -378,6 +390,13 @@ class BkGuarantee extends Module
      * La etiqueta GARAN tiene su propia posición: el aviso acompaña a la oferta y la etiqueta va
      * junto a la imagen del producto, que es donde la sitúa el reglamento.
      *
+     * Un producto con combinaciones puede tener una etiqueta por combinación (regla de combinaciones
+     * o MPN propio de la variante). Entonces se pintan todas las variantes, una por etiqueta distinta
+     * con las combinaciones a las que corresponde, y solo se ve la de la combinación elegida;
+     * combination.js enseña la que toque cuando el cliente cambia de combinación, también en las
+     * posiciones que el tema no repinta (el pie de la ficha, todas en 1.6). Si todas las combinaciones
+     * llevan la misma etiqueta, se pinta una sola, como en un producto sin combinaciones.
+     *
      * @param string $placement
      * @param array  $params
      *
@@ -393,7 +412,39 @@ class BkGuarantee extends Module
         }
 
         $idProduct = $this->productIdFrom($params);
-        $label = BkGuaranteeRule::labelFor($idProduct);
+        $byCombination = BkGuaranteeRule::labelsByCombination($idProduct);
+
+        $variants = [];
+        if (!empty($byCombination)) {
+            $current = $this->productAttributeIdFrom($params);
+            if (!array_key_exists($current, $byCombination)) {
+                $current = (int) Product::getDefaultAttribute($idProduct);
+            }
+            foreach ($byCombination as $idProductAttribute => $label) {
+                $key = $label === null ? '' : $label['years'] . '|' . $label['brand'] . '|' . $label['model'];
+                if (!isset($variants[$key])) {
+                    $variants[$key] = [
+                        'label' => $label,
+                        'combinations' => [],
+                        'current' => false,
+                        'uid' => $idProduct . '-' . $placement . '-' . count($variants),
+                    ];
+                }
+                $variants[$key]['combinations'][] = $idProductAttribute;
+                $variants[$key]['current'] = $variants[$key]['current'] || $idProductAttribute === $current;
+            }
+        }
+
+        if (count($variants) > 1) {
+            $this->smarty->assign($this->garanVars() + [
+                'bkgaran_variants' => array_values($variants),
+                'bkgaran_tpl' => $this->templateRef('garan.tpl'),
+            ]);
+
+            return $this->render('garan-combinations.tpl');
+        }
+
+        $label = empty($variants) ? BkGuaranteeRule::labelFor($idProduct) : reset($variants)['label'];
         if ($label === null) {
             return '';
         }
@@ -414,7 +465,8 @@ class BkGuarantee extends Module
      * Abs. 1 FAGG y el art. 51 c.2 del Codice del consumo exigen ahí, destacada.
      *
      * Una etiqueta por modelo: los productos con la misma marca, el mismo modelo y los mismos años
-     * comparten una sola, con el nombre de todos ellos encima. La etiqueta es la misma garan.tpl de
+     * comparten una sola, con el nombre de todos ellos encima. Cada línea del carrito lleva la
+     * etiqueta de su combinación. La etiqueta es la misma garan.tpl de
      * la ficha, no un resumen.
      *
      * @param string $placement confirmation|payment
@@ -436,12 +488,13 @@ class BkGuarantee extends Module
         $seen = [];
         foreach ($this->context->cart->getProducts() as $product) {
             $idProduct = (int) $product['id_product'];
-            if (isset($seen[$idProduct])) {
+            $idProductAttribute = (int) $product['id_product_attribute'];
+            if (isset($seen[$idProduct . ':' . $idProductAttribute])) {
                 continue;
             }
-            $seen[$idProduct] = true;
+            $seen[$idProduct . ':' . $idProductAttribute] = true;
 
-            $label = BkGuaranteeRule::labelFor($idProduct);
+            $label = BkGuaranteeRule::labelFor($idProduct, $idProductAttribute);
             if ($label === null) {
                 continue;
             }
@@ -453,7 +506,8 @@ class BkGuarantee extends Module
                     'products' => [],
                 ];
             }
-            $labels[$key]['products'][] = $product['name'];
+            $labels[$key]['products'][] = $product['name']
+                . (!empty($product['attributes']) ? ' (' . $product['attributes'] . ')' : '');
         }
 
         if (empty($labels)) {
@@ -521,6 +575,112 @@ class BkGuarantee extends Module
         }
 
         return (int) Tools::getValue('id_product');
+    }
+
+    /**
+     * La combinación que enseña la ficha: la del producto presentado desde 1.7 (también al repintar
+     * el bloque de compra tras cambiar de combinación) y la de la petición en 1.6. 0 si no se sabe.
+     *
+     * @param array $params
+     *
+     * @return int
+     */
+    private function productAttributeIdFrom(array $params)
+    {
+        if (isset($params['product'])) {
+            $product = $params['product'];
+            if ((is_array($product) || $product instanceof ArrayAccess) && isset($product['id_product_attribute'])) {
+                return (int) $product['id_product_attribute'];
+            }
+        }
+
+        return (int) Tools::getValue('id_product_attribute');
+    }
+
+    /**
+     * Guarda, al validarse el pedido, lo que la tienda enseñaba de la garantía a ese cliente: la
+     * prueba ante una reclamación (BkGuaranteeOrderRecord). Un carrito partido en varios pedidos
+     * llama una vez por pedido.
+     */
+    public function hookActionValidateOrder(array $params)
+    {
+        if (!isset($params['order']) || !Validate::isLoadedObject($params['order'])) {
+            return;
+        }
+
+        BkGuaranteeOrderRecord::record(
+            $params['order'],
+            $this->shouldRender(isset($params['customer']) ? $params['customer'] : new Customer((int) $params['order']->id_customer)),
+            $this->version
+        );
+    }
+
+    /**
+     * El registro de garantía en la página del pedido del back office (1.7.7 en adelante).
+     */
+    public function hookDisplayAdminOrderMainBottom(array $params)
+    {
+        return $this->renderOrderRecord(isset($params['id_order']) ? (int) $params['id_order'] : 0, true);
+    }
+
+    /**
+     * El registro de garantía al pie de la ficha del pedido (1.6 a 1.7.6).
+     */
+    public function hookDisplayAdminOrder(array $params)
+    {
+        return $this->renderOrderRecord(isset($params['id_order']) ? (int) $params['id_order'] : 0, false);
+    }
+
+    /**
+     * @param int  $idOrder
+     * @param bool $card Tarjeta de Bootstrap 4 (página de pedido de 1.7.7+) o panel de Bootstrap 3
+     *
+     * @return string
+     */
+    private function renderOrderRecord($idOrder, $card)
+    {
+        if ($idOrder <= 0) {
+            return '';
+        }
+
+        $record = BkGuaranteeOrderRecord::forOrder($idOrder);
+        $current = null;
+        if ($record !== null && $record['order']['notice_file'] !== '') {
+            $path = BkGuaranteeNotice::pathFor(pathinfo($record['order']['notice_file'], PATHINFO_FILENAME));
+            $current = $path !== null && sha1_file($path) === $record['order']['notice_sha1']
+                ? BkGuaranteeNotice::urlFor(pathinfo($record['order']['notice_file'], PATHINFO_FILENAME))
+                : '';
+        }
+
+        $points = [];
+        if ($record !== null) {
+            $names = [
+                'product' => $this->t('EU notice on the product page', [], 'Modules.Bkguarantee.Admin'),
+                'checkout' => $this->t('EU notice at checkout', [], 'Modules.Bkguarantee.Admin'),
+                'garan' => $this->t('GARAN label on the product page', [], 'Modules.Bkguarantee.Admin'),
+                'garan_checkout' => $this->t('GARAN label just before the order button', [], 'Modules.Bkguarantee.Admin'),
+                'durability' => $this->t('Software updates and repair on the product page', [], 'Modules.Bkguarantee.Admin'),
+                'email' => $this->t('EU notice in the order confirmation email', [], 'Modules.Bkguarantee.Admin'),
+                'email_attachment' => $this->t('Notice and GARAN labels attached to the order confirmation email', [], 'Modules.Bkguarantee.Admin'),
+            ];
+            foreach (array_filter(explode(',', $record['order']['points'])) as $point) {
+                $kind = strtok($point, ':');
+                $points[] = isset($names[$kind]) ? $names[$kind] : $point;
+            }
+        }
+
+        $this->smarty->assign([
+            'bkguar_module' => $this,
+            'bkguar_card' => (bool) $card,
+            'bkguar_record' => $record,
+            'bkguar_points' => $points,
+            'bkguar_notice_lang' => $record !== null ? (string) Language::getIsoById((int) $record['order']['id_lang']) : '',
+            'bkguar_notice_url' => $current,
+            'bkguar_export_url' => $this->context->link->getAdminLink('AdminBkGuaranteeConfig')
+                . '&bkguarExportRecords=1&id_order=' . $idOrder,
+        ]);
+
+        return $this->display(__FILE__, 'views/templates/admin/order-record.tpl');
     }
 
     /**
@@ -705,9 +865,11 @@ class BkGuarantee extends Module
      * fuera de la obligación, pero eso lo decide el comerciante en la configuración: aquí no se
      * deduce de que el visitante tenga un grupo u otro.
      *
+     * @param Customer|null $customer El del pedido al guardar su registro; si no, el visitante
+     *
      * @return bool
      */
-    private function shouldRender()
+    private function shouldRender($customer = null)
     {
         if (!BkGuaranteeConfig::isOn(BkGuaranteeConfig::ENABLED)) {
             return false;
@@ -717,12 +879,13 @@ class BkGuarantee extends Module
             return true;
         }
 
+        $customer = $customer instanceof Customer ? $customer : $this->context->customer;
         $groups = BkGuaranteeConfig::getB2bGroups();
-        if (empty($groups) || !Validate::isLoadedObject($this->context->customer)) {
+        if (empty($groups) || !Validate::isLoadedObject($customer)) {
             return true;
         }
 
-        $customerGroups = $this->context->customer->getGroups();
+        $customerGroups = $customer->getGroups();
 
         return empty(array_intersect($groups, array_map('intval', $customerGroups)));
     }

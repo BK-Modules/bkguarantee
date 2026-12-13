@@ -122,6 +122,14 @@
             {/if}
           </div>
         </div>
+
+        <div class="bkguar-records">
+          <h4>{$bkguar_module->t('Proof for each order', [], 'Modules.Bkguarantee.Admin') nofilter}</h4>
+          <p>{$bkguar_module->t('Each order keeps what the customer saw about the guarantee when buying: the official notice file, where it appeared, the GARAN label and the software updates and repair information. You will find it on the order page, ready to download if the customer makes a claim.', [], 'Modules.Bkguarantee.Admin') nofilter}</p>
+          {if $bkguar_records_count}
+            <a class="btn btn-default" href="{$bkguar_records_url|escape:'htmlall':'UTF-8'}"><i class="icon-download"></i> {$bkguar_module->t('Download all records (CSV)', [], 'Modules.Bkguarantee.Admin') nofilter}</a>
+          {/if}
+        </div>
       </div>
 
       {* ---------------- presentación ---------------- *}
@@ -242,7 +250,7 @@
         <div class="form-group">
           <label class="control-label col-lg-3">{$bkguar_module->t('Products left out', [], 'Modules.Bkguarantee.Admin') nofilter}</label>
           <div class="col-lg-9">
-            {include file=$bkguar_finder name='BK_GUAR_PROD_OUT' value=$bkguar_v.BK_GUAR_PROD_OUT items=$bkguar_prod_out}
+            {include file=$bkguar_finder name='BK_GUAR_PROD_OUT' value=$bkguar_v.BK_GUAR_PROD_OUT items=$bkguar_prod_out url=$bkguar_search_url placeholder=$bkguar_module->t('Type a product name or reference', [], 'Modules.Bkguarantee.Admin')}
           </div>
         </div>
 

@@ -315,6 +315,7 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
             BkGuaranteeRule::FILTER_CATEGORY => $this->module->t('Category', [], 'Modules.Bkguarantee.Admin'),
             BkGuaranteeRule::FILTER_MANUFACTURER => $this->module->t('Brand', [], 'Modules.Bkguarantee.Admin'),
             BkGuaranteeRule::FILTER_PRODUCTS => $this->module->t('Specific products', [], 'Modules.Bkguarantee.Admin'),
+            BkGuaranteeRule::FILTER_COMBINATIONS => $this->module->t('Specific combinations', [], 'Modules.Bkguarantee.Admin'),
         ];
     }
 
@@ -570,6 +571,7 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
                                 ['id' => BkGuaranteeRule::FILTER_CATEGORY, 'name' => $this->module->t('Category', [], 'Modules.Bkguarantee.Admin')],
                                 ['id' => BkGuaranteeRule::FILTER_MANUFACTURER, 'name' => $this->module->t('Brand', [], 'Modules.Bkguarantee.Admin')],
                                 ['id' => BkGuaranteeRule::FILTER_PRODUCTS, 'name' => $this->module->t('Specific products', [], 'Modules.Bkguarantee.Admin')],
+                                ['id' => BkGuaranteeRule::FILTER_COMBINATIONS, 'name' => $this->module->t('Specific combinations', [], 'Modules.Bkguarantee.Admin')],
                             ],
                             'id' => 'id',
                             'name' => 'name',
@@ -597,8 +599,16 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
                         'type' => 'html',
                         'label' => $this->module->t('Products', [], 'Modules.Bkguarantee.Admin'),
                         'name' => 'bkguar_products_finder',
-                        'html_content' => $this->renderFinder(),
+                        'html_content' => $this->renderFinder(BkGuaranteeRule::FILTER_PRODUCTS),
                         'form_group_class' => 'bkguar-row bkguar-row--products',
+                    ],
+                    [
+                        'type' => 'html',
+                        'label' => $this->module->t('Combinations', [], 'Modules.Bkguarantee.Admin'),
+                        'name' => 'bkguar_combinations_finder',
+                        'html_content' => $this->renderFinder(BkGuaranteeRule::FILTER_COMBINATIONS),
+                        'desc' => $this->module->t('For a variant that is another model or has another guarantee, for example the 1 TB version with its own part number. A combination rule only sets the GARAN label and wins over the rule of its product.', [], 'Modules.Bkguarantee.Admin'),
+                        'form_group_class' => 'bkguar-row bkguar-row--combinations',
                     ],
                     [
                         'type' => 'select',
@@ -650,7 +660,7 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
                         'type' => 'text',
                         'label' => $this->module->t('Model identifier', [], 'Modules.Bkguarantee.Admin'),
                         'name' => 'model',
-                        'desc' => $this->module->t('Leave it empty to use the MPN of each product. A rule covering several models needs it empty, or they would all claim the same one.', [], 'Modules.Bkguarantee.Admin'),
+                        'desc' => $this->module->t('Leave it empty to use the MPN of each combination, or of the product when the combination has none. A rule covering several models needs it empty, or they would all claim the same one.', [], 'Modules.Bkguarantee.Admin'),
                     ],
                 ],
             ]],
@@ -727,7 +737,6 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
 
         $this->fields_value['bkguar_categories[]'] = $type === BkGuaranteeRule::FILTER_CATEGORY ? $values : [];
         $this->fields_value['bkguar_manufacturers[]'] = $type === BkGuaranteeRule::FILTER_MANUFACTURER ? $values : [];
-        $this->fields_value['bkguar_products'] = $type === BkGuaranteeRule::FILTER_PRODUCTS ? implode(', ', $values) : '';
 
         // Una regla recién creada nace activa: nadie da de alta una regla para dejarla apagada, y
         // el interruptor por defecto en 'No' hacía que la primera se guardara sin efecto.
@@ -741,21 +750,28 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
     }
 
     /**
-     * Buscador de productos del formulario, el mismo que usa la pantalla de configuración: se
-     * escribe el nombre o la referencia y se van añadiendo fichas, y lo que viaja al servidor sigue
-     * siendo la lista de identificadores.
+     * Buscador de productos o de combinaciones del formulario, el mismo que usa la pantalla de
+     * configuración: se escribe el nombre o la referencia y se van añadiendo fichas, y lo que viaja
+     * al servidor sigue siendo la lista de identificadores.
+     *
+     * @param string $type products|combinations
      *
      * @return string
      */
-    private function renderFinder()
+    private function renderFinder($type)
     {
         $rule = $this->loadObject(true);
-        $ids = ($rule instanceof BkGuaranteeRule && $rule->id && $rule->filter_type === BkGuaranteeRule::FILTER_PRODUCTS)
+        $ids = ($rule instanceof BkGuaranteeRule && $rule->id && $rule->filter_type === $type)
             ? $rule->values()
             : [];
+        $combinations = $type === BkGuaranteeRule::FILTER_COMBINATIONS;
 
         $items = [];
-        if (!empty($ids)) {
+        if ($combinations && !empty($ids)) {
+            foreach (BkGuaranteeRule::combinations((int) $this->context->language->id, $ids) as $row) {
+                $items[] = ['id' => $row['id'], 'name' => $row['name']];
+            }
+        } elseif (!empty($ids)) {
             $rows = Db::getInstance()->executeS(
                 'SELECT p.`id_product`, pl.`name` FROM `' . _DB_PREFIX_ . 'product` p
                  INNER JOIN `' . _DB_PREFIX_ . 'product_lang` pl
@@ -769,14 +785,17 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
         }
 
         $this->context->smarty->assign([
-            'name' => 'bkguar_products',
+            'name' => $combinations ? 'bkguar_combinations' : 'bkguar_products',
             'value' => implode(',', $ids),
             'items' => $items,
+            'url' => $this->context->link->getAdminLink('AdminBkGuaranteeConfig') . '&ajax=1&action='
+                . ($combinations ? 'BkSearchCombination' : 'BkSearchProduct'),
+            'placeholder' => $combinations
+                ? $this->module->t('Type a product name, a combination or a reference', [], 'Modules.Bkguarantee.Admin')
+                : $this->module->t('Type a product name or reference', [], 'Modules.Bkguarantee.Admin'),
         ]);
 
-        return '<script>var bkguarSearchUrl = ' . json_encode(
-            $this->context->link->getAdminLink('AdminBkGuaranteeConfig') . '&ajax=1&action=BkSearchProduct'
-        ) . ';</script>' . $this->context->smarty->fetch(
+        return $this->context->smarty->fetch(
             _PS_MODULE_DIR_ . $this->module->name . '/views/templates/admin/_finder.tpl'
         );
     }
@@ -794,6 +813,13 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
                 break;
             case BkGuaranteeRule::FILTER_PRODUCTS:
                 $raw = Tools::getValue('bkguar_products');
+                break;
+            case BkGuaranteeRule::FILTER_COMBINATIONS:
+                $raw = Tools::getValue('bkguar_combinations');
+                // Una regla de combinaciones solo dice GARAN y el formulario esconde los otros dos
+                // bloques: lo que quedara marcado en ellos no se guarda.
+                $_POST['updates_mode'] = '';
+                $_POST['repair_mode'] = '';
                 break;
             default:
                 $raw = Tools::getValue('bkguar_categories');
@@ -820,6 +846,7 @@ class AdminBkGuaranteeRulesController extends ModuleAdminController
         }
 
         $errors = BkGuaranteeRule::blockErrors([
+            'filter_type' => $type,
             'years' => Tools::getValue('years'),
             'updates_mode' => $updatesMode,
             'updates_until' => (string) $date,

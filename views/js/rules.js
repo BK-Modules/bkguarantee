@@ -1,8 +1,10 @@
 /**
  * Formulario de reglas: solo se enseña lo que corresponde a lo elegido.
  *
- * - El campo de destino del filtro elegido: los tres comparten columna en la tabla, así que
- *   enseñar los tres a la vez invita a rellenar uno que no se va a guardar.
+ * - El campo de destino del filtro elegido: los cuatro comparten columna en la tabla, así que
+ *   enseñarlos a la vez invita a rellenar uno que no se va a guardar.
+ * - Con «Combinaciones concretas», solo el bloque GARAN: una regla de combinaciones no dice nada de
+ *   actualizaciones ni de reparación, y el servidor no guarda esos dos bloques en ella.
  * - En actualizaciones y reparación, los campos del modo marcado. Cada fila lleva la clase
  *   `bkguar-when--<campo>--<valor>` y solo se ve con ese valor marcado.
  */
@@ -15,10 +17,18 @@
             return;
         }
 
-        ['category', 'manufacturer', 'products'].forEach(function (type) {
+        ['category', 'manufacturer', 'products', 'combinations'].forEach(function (type) {
             document.querySelectorAll('.bkguar-row--' + type).forEach(function (row) {
                 row.hidden = select.value !== type;
             });
+        });
+
+        ['updates_mode', 'repair_mode'].forEach(function (name) {
+            var input = document.querySelector('input[name="' + name + '"]');
+            var panel = input ? input.closest('.panel') : null;
+            if (panel) {
+                panel.hidden = select.value === 'combinations';
+            }
         });
     }
 

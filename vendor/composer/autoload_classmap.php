@@ -12,6 +12,7 @@ return array(
     'BkGuaranteeLabelImage' => $baseDir . '/classes/BkGuaranteeLabelImage.php',
     'BkGuaranteeLogger' => $baseDir . '/classes/BkGuaranteeLogger.php',
     'BkGuaranteeNotice' => $baseDir . '/classes/BkGuaranteeNotice.php',
+    'BkGuaranteeOrderRecord' => $baseDir . '/classes/BkGuaranteeOrderRecord.php',
     'BkGuaranteeRemoteImage' => $baseDir . '/classes/BkGuaranteeRemoteImage.php',
     'BkGuaranteeRule' => $baseDir . '/classes/BkGuaranteeRule.php',
     'BkGuaranteeRuleCsv' => $baseDir . '/classes/BkGuaranteeRuleCsv.php',

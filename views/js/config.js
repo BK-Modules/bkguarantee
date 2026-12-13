@@ -156,7 +156,7 @@
                 return;
             }
             timer = setTimeout(function () {
-                $.getJSON(window.bkguarSearchUrl, { bkguar_q: q }, function (rows) {
+                $.getJSON(box.getAttribute('data-url'), { bkguar_q: q }, function (rows) {
                     results.innerHTML = '';
                     (rows || []).forEach(function (r) {
                         var a = document.createElement('a');

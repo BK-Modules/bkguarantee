@@ -3,8 +3,8 @@
  * Regla de datos del fabricante: lo que el productor dice de un conjunto de productos.
  *
  * Una regla dice a qué productos se les aplica un mismo dato del fabricante —por categoría, por
- * marca o producto a producto—, que es el trabajo real en un catálogo grande. Puede decir tres
- * cosas, y cada una se resuelve por separado (resolve()):
+ * marca, producto a producto o combinación a combinación—, que es el trabajo real en un catálogo
+ * grande. Puede decir tres cosas, y cada una se resuelve por separado (resolve()):
  *
  *   - garan:   la garantía comercial de durabilidad del productor, con la que se compone la
  *              etiqueta GARAN. Solo la que ofrece el **productor**, sin coste adicional, sobre la
@@ -14,6 +14,10 @@
  *   - updates: el periodo mínimo de actualizaciones de software, como fecha o como años.
  *   - repair:  el índice de reparabilidad UE o, si no lo hay, repuestos y reparación (los cinco
  *              textos por idioma de la tabla `_lang`).
+ *
+ * Una regla de combinaciones solo dice GARAN (blockErrors()): la etiqueta identifica un modelo y una
+ * variante puede ser otro modelo o tener otra garantía, pero actualizaciones y reparación son del
+ * producto, y la ficha y el correo las piden por producto.
  *
  * En actualizaciones y reparación, `none` («no aplica o el fabricante no lo facilita») es un dato:
  * corta la herencia y no pinta nada. Vacío es heredar de la siguiente regla que case.
@@ -30,11 +34,13 @@ class BkGuaranteeRule extends ObjectModel
     const FILTER_CATEGORY = 'category';
     const FILTER_MANUFACTURER = 'manufacturer';
     const FILTER_PRODUCTS = 'products';
+    const FILTER_COMBINATIONS = 'combinations';
     /**
-     * Alcances de lo más concreto a lo más general: la regla de un modelo manda sobre la de su marca
-     * y la de la marca sobre la de su categoría, sin tocar prioridades.
+     * Alcances de lo más concreto a lo más general: la regla de una combinación manda sobre la de su
+     * producto, la de un producto sobre la de su marca y la de la marca sobre la de su categoría,
+     * sin tocar prioridades.
      */
-    const SCOPES = [self::FILTER_PRODUCTS, self::FILTER_MANUFACTURER, self::FILTER_CATEGORY];
+    const SCOPES = [self::FILTER_COMBINATIONS, self::FILTER_PRODUCTS, self::FILTER_MANUFACTURER, self::FILTER_CATEGORY];
 
     /** Duración mínima que la norma exige para que exista etiqueta */
     const MIN_YEARS = 3;
@@ -78,15 +84,15 @@ class BkGuaranteeRule extends ObjectModel
 
     /** @var string */
     public $name;
-    /** @var string category|manufacturer|products */
+    /** @var string category|manufacturer|products|combinations */
     public $filter_type;
-    /** @var string Identificadores separados por comas */
+    /** @var string Identificadores separados por comas (id_product_attribute en las de combinaciones) */
     public $filter_values;
     /** @var int Años de la garantía del productor; 0 = la regla no dice nada de GARAN */
     public $years;
     /** @var string Marca del productor; vacío = la marca del producto */
     public $brand;
-    /** @var string Identificador del modelo; vacío = el MPN del producto */
+    /** @var string Identificador del modelo; vacío = el MPN de la combinación o, si no tiene, el del producto */
     public $model;
     /** @var string '' | none | date | years */
     public $updates_mode;
@@ -153,8 +159,17 @@ class BkGuaranteeRule extends ObjectModel
     /** @var array Reglas activas por tienda, leídas una vez por petición */
     private static $rules = [];
 
-    /** @var array Resolución por tienda y producto: la ficha la pide desde varios hooks */
+    /** @var array Resolución por tienda, producto y combinación: la ficha la pide desde varios hooks */
     private static $resolved = [];
+
+    /** @var array Marca y categorías de cada producto, leídas una vez aunque se resuelvan sus combinaciones */
+    private static $facts = [];
+
+    /** @var array MPN de cada combinación ya leída (id_product_attribute => mpn) */
+    private static $combinationMpn = [];
+
+    /** @var array Etiquetas incompletas ya registradas en esta petición, una línea por regla y producto */
+    private static $warned = [];
 
     /**
      * @return array Filtros con su etiqueta sin traducir; el controlador las traduce
@@ -165,6 +180,7 @@ class BkGuaranteeRule extends ObjectModel
             self::FILTER_CATEGORY => 'Category',
             self::FILTER_MANUFACTURER => 'Brand',
             self::FILTER_PRODUCTS => 'Specific products',
+            self::FILTER_COMBINATIONS => 'Specific combinations',
         ];
     }
 
@@ -180,19 +196,24 @@ class BkGuaranteeRule extends ObjectModel
 
     /**
      * Lo que dice el fabricante de un producto, bloque a bloque: para cada uno, la primera regla
-     * activa que case **y defina ese bloque**. Manda la más concreta —productos, luego marca, luego
-     * categoría—; dentro del mismo alcance, la de la tienda concreta antes que la de todas, y después
+     * activa que case **y defina ese bloque**. Manda la más concreta —combinaciones, productos, luego
+     * marca, luego categoría—; dentro del mismo alcance, la de la tienda concreta antes que la de todas, y después
      * la prioridad y la antigüedad, que solo desempatan. Así una regla de marca pone la reparación
      * de toda la gama y una regla de producto añade solo la fecha de actualizaciones de su modelo.
      *
+     * Con una combinación entran también las reglas de combinaciones que la nombran; sin ella (0),
+     * solo las del producto hacia arriba.
+     *
      * @param int $idProduct
+     * @param int $idProductAttribute
      *
      * @return array garan, updates, repair => BkGuaranteeRule|null
      */
-    public static function resolve($idProduct)
+    public static function resolve($idProduct, $idProductAttribute = 0)
     {
         $out = array_fill_keys(self::BLOCKS, null);
         $idProduct = (int) $idProduct;
+        $idProductAttribute = (int) $idProductAttribute;
         if ($idProduct <= 0) {
             return $out;
         }
@@ -200,7 +221,7 @@ class BkGuaranteeRule extends ObjectModel
         // Una regla con id_shop 0 vale para todas las tiendas; con una tienda concreta, solo para
         // esa. En multitienda dos marcas distintas necesitan reglas distintas y no compartirlas.
         $idShop = (int) Context::getContext()->shop->id;
-        $key = $idShop . ':' . $idProduct;
+        $key = $idShop . ':' . $idProduct . ':' . $idProductAttribute;
         if (array_key_exists($key, self::$resolved)) {
             return self::$resolved[$key];
         }
@@ -215,15 +236,20 @@ class BkGuaranteeRule extends ObjectModel
         }
 
         if (!empty(self::$rules[$idShop])) {
-            $idManufacturer = (int) Db::getInstance()->getValue(
-                'SELECT `id_manufacturer` FROM `' . _DB_PREFIX_ . 'product` WHERE `id_product` = ' . $idProduct
-            );
-            $categories = array_map('intval', (array) Product::getProductCategories($idProduct));
+            if (!isset(self::$facts[$idProduct])) {
+                self::$facts[$idProduct] = [
+                    (int) Db::getInstance()->getValue(
+                        'SELECT `id_manufacturer` FROM `' . _DB_PREFIX_ . 'product` WHERE `id_product` = ' . $idProduct
+                    ),
+                    array_map('intval', (array) Product::getProductCategories($idProduct)),
+                ];
+            }
+            list($idManufacturer, $categories) = self::$facts[$idProduct];
 
             foreach (self::$rules[$idShop] as $row) {
                 $rule = new self();
                 $rule->hydrate($row);
-                if (!$rule->matches($idProduct, $idManufacturer, $categories)) {
+                if (!$rule->matches($idProduct, $idManufacturer, $categories, $idProductAttribute)) {
                     continue;
                 }
 
@@ -268,10 +294,11 @@ class BkGuaranteeRule extends ObjectModel
      * @param int   $idProduct
      * @param int   $idManufacturer
      * @param array $categories
+     * @param int   $idProductAttribute 0 = el producto sin combinación concreta
      *
      * @return bool
      */
-    public function matches($idProduct, $idManufacturer, array $categories)
+    public function matches($idProduct, $idManufacturer, array $categories, $idProductAttribute = 0)
     {
         $values = $this->values();
         if (empty($values)) {
@@ -279,6 +306,8 @@ class BkGuaranteeRule extends ObjectModel
         }
 
         switch ($this->filter_type) {
+            case self::FILTER_COMBINATIONS:
+                return $idProductAttribute > 0 && in_array((int) $idProductAttribute, $values, true);
             case self::FILTER_PRODUCTS:
                 return in_array((int) $idProduct, $values, true);
             case self::FILTER_MANUFACTURER:
@@ -291,19 +320,25 @@ class BkGuaranteeRule extends ObjectModel
     }
 
     /**
-     * Datos completos de la etiqueta para un producto, o null si no hay etiqueta que pintar.
+     * Datos completos de la etiqueta para un producto o una de sus combinaciones, o null si no hay
+     * etiqueta que pintar.
+     *
+     * El modelo que la regla deja vacío sale del MPN de la combinación y, si no lo tiene, del MPN del
+     * producto: cada variante con su referencia de fabricante es un modelo distinto.
      *
      * Render defensivo: si falta cualquiera de los tres campos editables, o los años no superan
      * los dos que ya cubre la garantía legal, no se devuelve una etiqueta a medias. Un GARAN sin
      * identificador de modelo es una etiqueta inválida, y es peor que no ponerla.
      *
      * @param int $idProduct
+     * @param int $idProductAttribute 0 = el producto sin combinación concreta
      *
      * @return array|null years, brand, model
      */
-    public static function labelFor($idProduct)
+    public static function labelFor($idProduct, $idProductAttribute = 0)
     {
-        $resolved = self::resolve($idProduct);
+        $idProductAttribute = (int) $idProductAttribute;
+        $resolved = self::resolve($idProduct, $idProductAttribute);
         $rule = $resolved['garan'];
         if ($rule === null) {
             return null;
@@ -316,7 +351,16 @@ class BkGuaranteeRule extends ObjectModel
         if ($brand === '') {
             $brand = trim((string) self::manufacturerName($idProduct));
         }
-        // El MPN existe desde PrestaShop 1.7.7; antes no hay de dónde heredar el modelo.
+        // El MPN existe desde PrestaShop 1.7.7, en el producto y en la combinación; antes no hay de
+        // dónde heredar el modelo.
+        if ($model === '' && $idProductAttribute > 0 && property_exists('Combination', 'mpn')) {
+            if (!array_key_exists($idProductAttribute, self::$combinationMpn)) {
+                self::$combinationMpn[$idProductAttribute] = (string) Db::getInstance()->getValue(
+                    'SELECT `mpn` FROM `' . _DB_PREFIX_ . 'product_attribute` WHERE `id_product_attribute` = ' . $idProductAttribute
+                );
+            }
+            $model = trim(self::$combinationMpn[$idProductAttribute]);
+        }
         if ($model === '' && property_exists('Product', 'mpn')) {
             $model = trim((string) Db::getInstance()->getValue(
                 'SELECT `mpn` FROM `' . _DB_PREFIX_ . 'product` WHERE `id_product` = ' . (int) $idProduct
@@ -324,19 +368,122 @@ class BkGuaranteeRule extends ObjectModel
         }
 
         if ($years < self::MIN_YEARS || $brand === '' || $model === '') {
-            BkGuaranteeLogger::warning(sprintf(
-                'Etiqueta incompleta para el producto %d con la regla %d (años=%d, marca="%s", modelo="%s")',
-                (int) $idProduct,
-                (int) $rule->id,
-                $years,
-                $brand,
-                $model
-            ));
+            // Una línea por regla y producto: la ficha resuelve todas sus combinaciones de una vez.
+            $warnKey = (int) $rule->id . ':' . (int) $idProduct;
+            if (!isset(self::$warned[$warnKey])) {
+                self::$warned[$warnKey] = true;
+                BkGuaranteeLogger::warning(sprintf(
+                    'Etiqueta incompleta para el producto %d (combinación %d) con la regla %d (años=%d, marca="%s", modelo="%s")',
+                    (int) $idProduct,
+                    $idProductAttribute,
+                    (int) $rule->id,
+                    $years,
+                    $brand,
+                    $model
+                ));
+            }
 
             return null;
         }
 
         return ['years' => $years, 'brand' => $brand, 'model' => $model];
+    }
+
+    /**
+     * La etiqueta de cada combinación del producto en la tienda del contexto, o vacío si el producto
+     * no tiene combinaciones. La ficha la usa para pintar todas las variantes de la etiqueta y
+     * enseñar la de la combinación elegida, también cuando el cliente cambia de combinación.
+     *
+     * @param int $idProduct
+     *
+     * @return array id_product_attribute => years, brand, model | null
+     */
+    public static function labelsByCombination($idProduct)
+    {
+        $hasMpn = property_exists('Combination', 'mpn');
+        $rows = Db::getInstance()->executeS(
+            'SELECT pa.`id_product_attribute`' . ($hasMpn ? ', pa.`mpn`' : '') . '
+             FROM `' . _DB_PREFIX_ . 'product_attribute` pa
+             INNER JOIN `' . _DB_PREFIX_ . 'product_attribute_shop` pas
+                ON pas.`id_product_attribute` = pa.`id_product_attribute`
+               AND pas.`id_shop` = ' . (int) Context::getContext()->shop->id . '
+             WHERE pa.`id_product` = ' . (int) $idProduct . '
+             ORDER BY pa.`id_product_attribute`'
+        );
+
+        $out = [];
+        foreach ((array) $rows as $row) {
+            $idProductAttribute = (int) $row['id_product_attribute'];
+            if ($hasMpn) {
+                self::$combinationMpn[$idProductAttribute] = (string) $row['mpn'];
+            }
+            $out[$idProductAttribute] = self::labelFor($idProduct, $idProductAttribute);
+        }
+
+        return $out;
+    }
+
+    /**
+     * Combinaciones con un nombre que se reconoce —«Producto · Color: Rojo, Talla: M»— para el
+     * buscador y las fichas del formulario de reglas: las que se piden por identificador o, con
+     * `$query`, las que contienen todas sus palabras en el nombre, la combinación o la referencia.
+     *
+     * @param int    $idLang
+     * @param array  $ids
+     * @param string $query
+     * @param int    $limit
+     *
+     * @return array [['id' => id_product_attribute, 'name' => ..., 'reference' => ...]]
+     */
+    public static function combinations($idLang, array $ids = [], $query = '', $limit = 50)
+    {
+        $ids = array_filter(array_map('intval', $ids));
+        $words = array_filter(preg_split('/\s+/', trim((string) $query)));
+        if (empty($ids) && empty($words)) {
+            return [];
+        }
+
+        $label = 'CONCAT(pl.`name`, \' \', IFNULL(GROUP_CONCAT(al.`name` SEPARATOR \' \'), \'\'), \' \', IFNULL(pa.`reference`, \'\'))';
+        $having = [];
+        foreach ($words as $word) {
+            $having[] = $label . ' LIKE \'%' . pSQL($word) . '%\'';
+        }
+        if (count($words) === 1 && ctype_digit((string) reset($words))) {
+            // Un número suelto también es el identificador de la combinación o de su producto.
+            $having = ['(' . $having[0] . ' OR pa.`id_product_attribute` = ' . (int) reset($words)
+                . ' OR pa.`id_product` = ' . (int) reset($words) . ')'];
+        }
+
+        $idLang = (int) $idLang;
+        $rows = Db::getInstance()->executeS(
+            'SELECT pa.`id_product_attribute`, pa.`reference`, pl.`name`,
+                    GROUP_CONCAT(CONCAT(agl.`name`, \': \', al.`name`) ORDER BY ag.`position` SEPARATOR \', \') AS `attributes`
+             FROM `' . _DB_PREFIX_ . 'product_attribute` pa
+             INNER JOIN `' . _DB_PREFIX_ . 'product_lang` pl
+                ON pl.`id_product` = pa.`id_product` AND pl.`id_lang` = ' . $idLang . '
+               AND pl.`id_shop` = ' . (int) Context::getContext()->shop->id . '
+             LEFT JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.`id_product_attribute` = pa.`id_product_attribute`
+             LEFT JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.`id_attribute` = pac.`id_attribute`
+             LEFT JOIN `' . _DB_PREFIX_ . 'attribute_group` ag ON ag.`id_attribute_group` = a.`id_attribute_group`
+             LEFT JOIN `' . _DB_PREFIX_ . 'attribute_group_lang` agl ON agl.`id_attribute_group` = a.`id_attribute_group` AND agl.`id_lang` = ' . $idLang . '
+             LEFT JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.`id_attribute` = a.`id_attribute` AND al.`id_lang` = ' . $idLang . '
+             ' . (!empty($ids) ? 'WHERE pa.`id_product_attribute` IN (' . implode(',', $ids) . ')' : '') . '
+             GROUP BY pa.`id_product_attribute`
+             ' . (!empty($having) ? 'HAVING ' . implode(' AND ', $having) : '') . '
+             ORDER BY pl.`name` ASC, pa.`id_product_attribute` ASC
+             LIMIT ' . (int) $limit
+        );
+
+        $out = [];
+        foreach ((array) $rows as $row) {
+            $out[] = [
+                'id' => (int) $row['id_product_attribute'],
+                'name' => $row['name'] . ($row['attributes'] !== null && $row['attributes'] !== '' ? ' · ' . $row['attributes'] : ''),
+                'reference' => (string) $row['reference'],
+            ];
+        }
+
+        return $out;
     }
 
     /**
@@ -406,7 +553,7 @@ class BkGuaranteeRule extends ObjectModel
      * Lo que impide guardar los bloques de una regla. Es la misma comprobación en el formulario y
      * en la importación CSV.
      *
-     * @param array $data years, updates_mode, updates_until, updates_years, repair_mode,
+     * @param array $data filter_type, years, updates_mode, updates_until, updates_years, repair_mode,
      *                    repair_score y has_texts (si la regla trae algún texto de reparación)
      *
      * @return array Mensajes sin traducir; los traduce el controlador
@@ -414,6 +561,16 @@ class BkGuaranteeRule extends ObjectModel
     public static function blockErrors(array $data)
     {
         $errors = [];
+
+        $combination = isset($data['filter_type']) && $data['filter_type'] === self::FILTER_COMBINATIONS;
+        if ($combination) {
+            if ((string) $data['updates_mode'] !== '' || (string) $data['repair_mode'] !== '') {
+                $errors[] = 'A combination rule only sets the GARAN label. Put software updates and repair in a product, brand or category rule.';
+            }
+            if ((int) $data['years'] <= 0) {
+                $errors[] = 'A combination rule needs GARAN years.';
+            }
+        }
 
         $years = (int) $data['years'];
         if ($years > 0 && $years < self::MIN_YEARS) {
@@ -440,7 +597,7 @@ class BkGuaranteeRule extends ObjectModel
             $errors[] = 'Write at least one spare parts or repair text.';
         }
 
-        if ($years <= 0 && $updates === '' && $repair === '') {
+        if ($years <= 0 && $updates === '' && $repair === '' && !$combination) {
             $errors[] = 'The rule says nothing yet: give it GARAN years, software updates or repair.';
         }
 

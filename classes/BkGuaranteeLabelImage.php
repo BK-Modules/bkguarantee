@@ -100,8 +100,8 @@ class BkGuaranteeLabelImage
     }
 
     /**
-     * Etiquetas de los productos de un pedido, sin repetir: dos unidades del mismo modelo no
-     * generan dos adjuntos iguales.
+     * Etiquetas de las líneas de un pedido, cada una la de su combinación, sin repetir: dos unidades
+     * o dos combinaciones del mismo modelo no generan dos adjuntos iguales.
      *
      * @param int $idOrder
      *
@@ -112,7 +112,7 @@ class BkGuaranteeLabelImage
         // Se leen las líneas del pedido directamente: Order::getProducts() arrastra la pila de
         // precios y moneda, que en el envío de un correo no hace ninguna falta.
         $rows = Db::getInstance()->executeS(
-            'SELECT DISTINCT `product_id` FROM `' . _DB_PREFIX_ . 'order_detail`
+            'SELECT DISTINCT `product_id`, `product_attribute_id` FROM `' . _DB_PREFIX_ . 'order_detail`
              WHERE `id_order` = ' . (int) $idOrder
         );
         if (empty($rows)) {
@@ -121,7 +121,7 @@ class BkGuaranteeLabelImage
 
         $labels = [];
         foreach ($rows as $row) {
-            $label = BkGuaranteeRule::labelFor((int) $row['product_id']);
+            $label = BkGuaranteeRule::labelFor((int) $row['product_id'], (int) $row['product_attribute_id']);
             if ($label === null) {
                 continue;
             }

@@ -51,6 +51,17 @@ class AdminBkGuaranteeConfigController extends ModuleAdminController
 
     public function initContent()
     {
+        // Descarga del registro de garantía: el de un pedido (desde su página) o el de todos. Solo lee.
+        if (Tools::getValue('bkguarExportRecords')) {
+            $idOrder = (int) Tools::getValue('id_order');
+            $csv = BkGuaranteeOrderRecord::csv($idOrder);
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="bkguarantee-' . ($idOrder > 0 ? 'order-' . $idOrder : 'orders') . '.csv"');
+            header('Content-Length: ' . strlen($csv));
+            echo $csv;
+            exit;
+        }
+
         if (Tools::isSubmit('submitBkGuaranteeConfig')) {
             $this->processForm();
         }
@@ -95,6 +106,21 @@ class AdminBkGuaranteeConfigController extends ModuleAdminController
                 ];
             }
         }
+
+        header('Content-Type: application/json');
+        exit(json_encode($out));
+    }
+
+    /**
+     * Buscador de combinaciones de las reglas de datos del fabricante: cada palabra escrita tiene que
+     * estar en el nombre del producto, en la combinación o en la referencia.
+     */
+    public function ajaxProcessBkSearchCombination()
+    {
+        $query = trim((string) Tools::getValue('bkguar_q'));
+        $out = Tools::strlen($query) >= 2
+            ? BkGuaranteeRule::combinations((int) $this->context->language->id, [], $query, self::SEARCH_LIMIT)
+            : [];
 
         header('Content-Type: application/json');
         exit(json_encode($out));
@@ -224,7 +250,6 @@ class AdminBkGuaranteeConfigController extends ModuleAdminController
         $values[BkGuaranteeConfig::SCOPE_MODE] = BkGuaranteeConfig::getScopeMode();
 
         $dir = _PS_MODULE_DIR_ . $this->module->name . '/views/templates/admin/';
-        $searchUrl = self::$currentIndex . '&token=' . $this->token . '&ajax=1&action=BkSearchProduct';
 
         $this->context->smarty->assign([
             'bkguar_rows' => $rows,
@@ -249,6 +274,7 @@ class AdminBkGuaranteeConfigController extends ModuleAdminController
             'bkguar_v' => $values,
             'bkguar_switch' => $dir . '_switch.tpl',
             'bkguar_finder' => $dir . '_finder.tpl',
+            'bkguar_search_url' => self::$currentIndex . '&token=' . $this->token . '&ajax=1&action=BkSearchProduct',
             'bkguar_action' => self::$currentIndex . '&token=' . $this->token,
             'bkguar_rules_url' => $this->context->link->getAdminLink('AdminBkGuaranteeRules'),
             'bkguar_summary' => $this->summary($rows),
@@ -259,10 +285,13 @@ class AdminBkGuaranteeConfigController extends ModuleAdminController
             'bkguar_placements' => BkGuaranteeConfig::placements(),
             'bkguar_garan_co_placements' => BkGuaranteeConfig::garanCheckoutPlacements(),
             'bkguar_can_attach' => BkGuaranteeConfig::canAttach(),
+            'bkguar_records_count' => (int) Db::getInstance()->getValue(
+                'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . BkGuaranteeOrderRecord::TABLE . '`'
+            ),
+            'bkguar_records_url' => self::$currentIndex . '&token=' . $this->token . '&bkguarExportRecords=1',
         ]);
 
-        return '<script>var bkguarSearchUrl = ' . json_encode($searchUrl) . ';</script>'
-            . $this->context->smarty->fetch($dir . 'config.tpl');
+        return $this->context->smarty->fetch($dir . 'config.tpl');
     }
 
     /**

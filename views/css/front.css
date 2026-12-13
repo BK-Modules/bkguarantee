@@ -396,6 +396,11 @@
     display: none !important;
 }
 
+/* ---- etiqueta GARAN por combinación: solo se ve la variante de la combinación elegida ---- */
+.bkgaran-combination[hidden] {
+    display: none !important;
+}
+
 /* ---- etiqueta GARAN en el último paso del checkout ----
  *
  * Caja con titular, destacada como pide la norma para lo que va junto al botón de compra; dentro,

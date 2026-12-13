@@ -1,14 +1,15 @@
 {**
- * Buscador de productos por AJAX: se escribe el nombre o la referencia y se van añadiendo fichas.
- * El campo que viaja al servidor sigue siendo una lista de identificadores separados por comas, así
- * que la configuración no cambia de forma por haber cambiado la manera de rellenarla.
+ * Buscador por AJAX de productos o de combinaciones: se escribe el nombre o la referencia y se van
+ * añadiendo fichas. El campo que viaja al servidor sigue siendo una lista de identificadores
+ * separados por comas, así que la configuración no cambia de forma por haber cambiado la manera de
+ * rellenarla. `url` es la acción que busca y `placeholder` el texto del campo.
  *}
-<div class="bkguar-finder" data-target="{$name|escape:'htmlall':'UTF-8'}">
+<div class="bkguar-finder" data-target="{$name|escape:'htmlall':'UTF-8'}" data-url="{$url|escape:'htmlall':'UTF-8'}">
   <input type="hidden" name="{$name|escape:'htmlall':'UTF-8'}" value="{$value|escape:'htmlall':'UTF-8'}">
   <div class="input-group fixed-width-xxl">
     <span class="input-group-addon"><i class="icon-search"></i></span>
     <input type="text" class="form-control bkguar-finder__input" autocomplete="off"
-           placeholder="{$bkguar_module->t('Type a product name or reference', [], 'Modules.Bkguarantee.Admin') nofilter}">
+           placeholder="{$placeholder|escape:'htmlall':'UTF-8'}">
   </div>
   <div class="bkguar-finder__results"></div>
   <div class="bkguar-finder__chips">

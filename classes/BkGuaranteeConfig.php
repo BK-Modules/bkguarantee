@@ -160,9 +160,21 @@ class BkGuaranteeConfig
     }
 
     /**
-     * Hooks que el módulo registra en esta versión: los de cada punto que existe, los del correo y
-     * el de los recursos del front. Solo los de la versión en curso, para no pintar dos veces en un
-     * tema que dispare a la vez un hook antiguo y su sustituto.
+     * Hook del back office donde se enseña el registro de garantía del pedido: la columna principal
+     * de la página de pedido de Symfony desde 1.7.7, el pie de la ficha del pedido antes.
+     *
+     * @return string
+     */
+    public static function adminOrderHook()
+    {
+        return version_compare(_PS_VERSION_, '1.7.7.0', '>=') ? 'displayAdminOrderMainBottom' : 'displayAdminOrder';
+    }
+
+    /**
+     * Hooks que el módulo registra en esta versión: los de cada punto que existe, los del correo, el
+     * del pedido que guarda el registro, el que lo enseña en el back office y el de los recursos del
+     * front. Solo los de la versión en curso, para no pintar dos veces en un tema que dispare a la vez
+     * un hook antiguo y su sustituto.
      *
      * @return array
      */
@@ -172,7 +184,7 @@ class BkGuaranteeConfig
             array_values(self::placements()),
             array_values(self::checkoutPlacements()),
             array_values(self::garanCheckoutPlacements()),
-            ['actionEmailAddAfterContent', 'actionGetExtraMailTemplateVars'],
+            ['actionEmailAddAfterContent', 'actionGetExtraMailTemplateVars', 'actionValidateOrder', self::adminOrderHook()],
             self::canAttach() ? ['actionEmailSendBefore'] : [],
             [self::isPs16() ? 'displayHeader' : 'actionFrontControllerSetMedia']
         );

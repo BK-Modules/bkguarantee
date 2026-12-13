@@ -128,6 +128,7 @@ class BkGuaranteeRuleCsv
             ['id_guarantee_rule' => 2, 'name' => 'Outdoor furniture', 'filter_type' => BkGuaranteeRule::FILTER_CATEGORY, 'filter_values' => '11', 'years' => 8] + $base,
             ['id_guarantee_rule' => 3, 'name' => 'Acme phones', 'filter_type' => BkGuaranteeRule::FILTER_MANUFACTURER, 'filter_values' => '3', 'years' => 0, 'repair_mode' => BkGuaranteeRule::REPAIR_PARTS] + $base,
             ['id_guarantee_rule' => 4, 'name' => 'Model X9', 'filter_type' => BkGuaranteeRule::FILTER_PRODUCTS, 'filter_values' => '3,7,9', 'years' => 10, 'brand' => 'Acme', 'model' => 'X9', 'updates_mode' => BkGuaranteeRule::UPDATES_DATE, 'updates_until' => '2031-12-31', 'repair_mode' => BkGuaranteeRule::REPAIR_SCORE, 'repair_score' => 'B'] + $base,
+            ['id_guarantee_rule' => 5, 'name' => 'Model X9 Pro', 'filter_type' => BkGuaranteeRule::FILTER_COMBINATIONS, 'filter_values' => '41,42', 'years' => 12, 'brand' => 'Acme', 'model' => 'X9-PRO'] + $base,
         ], [
             3 => [
                 'parts_availability' => [$idLang => 'Available for at least 7 years after the last unit is placed on the market'],
@@ -341,7 +342,7 @@ class BkGuaranteeRuleCsv
         }
 
         // Lo que la fila no trae se juzga con lo que la regla ya tiene: es lo que quedará guardado.
-        $effective = ['years' => $data['years'], 'has_texts' => true];
+        $effective = ['filter_type' => $data['filter_type'], 'years' => $data['years'], 'has_texts' => true];
         foreach (['updates_mode', 'updates_until', 'updates_years', 'repair_mode', 'repair_score'] as $field) {
             $effective[$field] = array_key_exists($field, $data)
                 ? $data[$field]

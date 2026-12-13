@@ -13,6 +13,7 @@ class ComposerStaticInit2c48b41232e63f7e8a2419ec84d14344
         'BkGuaranteeLabelImage' => __DIR__ . '/../..' . '/classes/BkGuaranteeLabelImage.php',
         'BkGuaranteeLogger' => __DIR__ . '/../..' . '/classes/BkGuaranteeLogger.php',
         'BkGuaranteeNotice' => __DIR__ . '/../..' . '/classes/BkGuaranteeNotice.php',
+        'BkGuaranteeOrderRecord' => __DIR__ . '/../..' . '/classes/BkGuaranteeOrderRecord.php',
         'BkGuaranteeRemoteImage' => __DIR__ . '/../..' . '/classes/BkGuaranteeRemoteImage.php',
         'BkGuaranteeRule' => __DIR__ . '/../..' . '/classes/BkGuaranteeRule.php',
         'BkGuaranteeRuleCsv' => __DIR__ . '/../..' . '/classes/BkGuaranteeRuleCsv.php',
