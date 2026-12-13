@@ -1,2 +1,4 @@
 /log/
 config.xml
+# Caché de la lista de módulos que PrestaShop regenera por idioma
+config_*.xml
