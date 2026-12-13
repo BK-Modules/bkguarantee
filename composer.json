@@ -36,7 +36,7 @@
     "extra": {
         "prestashop": {
             "name": "bkguarantee",
-            "version": "1.4.0",
+            "version": "1.4.1",
             "displayName": "BK EU Guarantee",
             "description": "Aviso armonizado sobre la garantía legal de conformidad",
             "tab": "front_office_features",

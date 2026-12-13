@@ -1,0 +1,1139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="ModulesBkguaranteeAdmin" source-language="en-US" target-language="pl-PL" datatype="plaintext">
+    <body>
+      <trans-unit id="2fbca1eddd563e2808690d45525d3018">
+        <source>BK EU Guarantee</source>
+        <target>BK Rękojmia UE</target>
+      </trans-unit>
+      <trans-unit id="1f07afd3bc8c1e38425daf4959fffdf1">
+        <source>Behaviour</source>
+        <target>Działanie</target>
+      </trans-unit>
+      <trans-unit id="cc1e000ce5882d67f09a18d7d0f186f8">
+        <source>Below the add-to-cart block, where the offer is presented.</source>
+        <target>Pod blokiem dodawania do koszyka, tam gdzie klient widzi ofertę.</target>
+      </trans-unit>
+      <trans-unit id="8785c72e6a271233060a7ee3aa385952">
+        <source>Between 240 and 720. On phones the notice always uses the full width available.</source>
+        <target>Od 240 do 720. Na telefonie zawiadomienie zawsze zajmuje całą dostępną szerokość.</target>
+      </trans-unit>
+      <trans-unit id="a7f4944ffd18f8ee92c585fb1632c6ff">
+        <source>Business customer groups</source>
+        <target>Grupy klientów biznesowych</target>
+      </trans-unit>
+      <trans-unit id="cd92e21218612817d52a8d71c32faf38">
+        <source>Debug log</source>
+        <target>Dziennik debugowania</target>
+      </trans-unit>
+      <trans-unit id="36a39f9d964f9048c963cbab8168dd31">
+        <source>EU harmonised notice on the legal guarantee of conformity</source>
+        <target>Zharmonizowane zawiadomienie UE o rękojmi za brak zgodności towaru z umową</target>
+      </trans-unit>
+      <trans-unit id="211fb58ac1cfab8c3055dd595b03bc35">
+        <source>Hide it from business customers</source>
+        <target>Ukryj je przed klientami biznesowymi</target>
+      </trans-unit>
+      <trans-unit id="5b512ee8a59deb284ad0a6a035ba10b1">
+        <source>ISO</source>
+        <target>ISO</target>
+      </trans-unit>
+      <trans-unit id="98dd43dfae05b11befe1f140e0ec787a">
+        <source>Installed</source>
+        <target>Zainstalowane</target>
+      </trans-unit>
+      <trans-unit id="4994a8ffeba4ac3140beb89e8d41f174">
+        <source>Language</source>
+        <target>Język</target>
+      </trans-unit>
+      <trans-unit id="a63234bb8b7db1f6dfb90d8868982450">
+        <source>Master switch. Turn it off only if this shop sells exclusively to businesses.</source>
+        <target>Główny przełącznik. Wyłącz go tylko wtedy, gdy Twój sklep sprzedaje wyłącznie firmom.</target>
+      </trans-unit>
+      <trans-unit id="2aee0be2678ee90fd327cc186826438e">
+        <source>Missing</source>
+        <target>Brak</target>
+      </trans-unit>
+      <trans-unit id="bafd7322c6e97d25b6299b5d6fe8920b">
+        <source>No</source>
+        <target>Nie</target>
+      </trans-unit>
+      <trans-unit id="195153d2c30ada6cbc72df266fd7d3a5">
+        <source>No official notice is installed yet, so nothing is being shown anywhere in the shop.</source>
+        <target>Nie zainstalowano jeszcze żadnego oficjalnego zawiadomienia, więc sklep nigdzie go nie pokazuje.</target>
+      </trans-unit>
+      <trans-unit id="24efa7ee4511563b16144f39706d594f">
+        <source>Notice</source>
+        <target>Zawiadomienie</target>
+      </trans-unit>
+      <trans-unit id="527ab1ba3c6248dbb782b158f15a92b6">
+        <source>Official notice per language</source>
+        <target>Oficjalne zawiadomienie w każdym języku</target>
+      </trans-unit>
+      <trans-unit id="5a470c7998ebb93d9da5c3673b1939c3">
+        <source>On the order summary</source>
+        <target>W podsumowaniu zamówienia</target>
+      </trans-unit>
+      <trans-unit id="832716f8b7047d7de4f6c4f4735a704d">
+        <source>On the product page</source>
+        <target>Na karcie produktu</target>
+      </trans-unit>
+      <trans-unit id="048c53ec2205fa83ba1165a02ef03993">
+        <source>Only a shop selling exclusively to businesses falls outside the obligation. In a mixed shop this is your call, not a recommendation.</source>
+        <target>Obowiązek nie dotyczy tylko sklepu, który sprzedaje wyłącznie firmom. W sklepie mieszanym to Twoja decyzja, a nie nasze zalecenie.</target>
+      </trans-unit>
+      <trans-unit id="314864fd7110c5cdc2a6b1a07d343c9e">
+        <source>Preview at the configured width. This is the size the customer sees, so judge it here and not at full size.</source>
+        <target>Podgląd w ustawionej szerokości. Taki rozmiar widzi klient, więc czytelność oceniaj tutaj, a nie w pełnym rozmiarze.</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Zapisz</target>
+      </trans-unit>
+      <trans-unit id="f38f5974cdc23279ffe6d203641a8bdf">
+        <source>Settings updated.</source>
+        <target>Ustawienia zostały zapisane.</target>
+      </trans-unit>
+      <trans-unit id="9a3ce7a18bc725bdf367eeeadb7aac9b">
+        <source>Show the notice</source>
+        <target>Pokazuj zawiadomienie</target>
+      </trans-unit>
+      <trans-unit id="77ae7d2905d85f36235faf738b8d82a9">
+        <source>Shows the EU harmonised notice on the legal guarantee of conformity on your product pages and order summary.</source>
+        <target>Pokazuje zharmonizowane zawiadomienie UE o rękojmi na kartach produktów i w podsumowaniu zamówienia.</target>
+      </trans-unit>
+      <trans-unit id="7c6c9c87955f72474a9bd5be6c2c21a5">
+        <source>The last screen before the contract is concluded.</source>
+        <target>Ostatni ekran przed zawarciem umowy.</target>
+      </trans-unit>
+      <trans-unit id="a8dea70bfcffcc387c9442005ec7672f">
+        <source>The notice may not be edited or translated by hand, so the module never falls back to another language: showing a Spanish notice to a French customer would look compliant without being compliant. Drop the official file published in the Official Journal for that language into</source>
+        <target>Zawiadomienia nie wolno edytować ani tłumaczyć ręcznie, dlatego moduł nigdy nie zastępuje go wersją w innym języku: hiszpańskie zawiadomienie pokazane klientowi z Francji wyglądałoby na zgodne z przepisami, a wcale by nie było. Oficjalny plik opublikowany w Dzienniku Urzędowym dla tego języka wgraj do</target>
+      </trans-unit>
+      <trans-unit id="734a611467a55138fdc199834b4a3c99">
+        <source>These languages show no notice at all:</source>
+        <target>Te języki nie pokazują żadnego zawiadomienia:</target>
+      </trans-unit>
+      <trans-unit id="b13d42622d01993ebf555ea220674f72">
+        <source>Width in pixels</source>
+        <target>Szerokość w pikselach</target>
+      </trans-unit>
+      <trans-unit id="628436b1cf0616c60998e15b4be0eac5">
+        <source>Writes to log/bkguarantee.log inside the module.</source>
+        <target>Zapisuje do log/bkguarantee.log w katalogu modułu.</target>
+      </trans-unit>
+      <trans-unit id="93cba07454f06a4a960172bbd6e2a435">
+        <source>Yes</source>
+        <target>Tak</target>
+      </trans-unit>
+      <trans-unit id="a63706eecfa33f67b315f978392ad7ae">
+        <source>Alignment</source>
+        <target>Wyrównanie</target>
+      </trans-unit>
+      <trans-unit id="d9536a3eba01855c1696b9b721dad651">
+        <source>At the bottom of the product page</source>
+        <target>Na dole karty produktu</target>
+      </trans-unit>
+      <trans-unit id="eee5d7045eae71f5365028d8213fa543">
+        <source>Below the add-to-cart block</source>
+        <target>Pod blokiem dodawania do koszyka</target>
+      </trans-unit>
+      <trans-unit id="a3ec55f09be07222f7ff78d28af3b5ca">
+        <source>Card with blue header</source>
+        <target>Karta z niebieskim nagłówkiem</target>
+      </trans-unit>
+      <trans-unit id="398124682999fe955755feb5cfccf031">
+        <source>Centred</source>
+        <target>Wyśrodkowane</target>
+      </trans-unit>
+      <trans-unit id="b6457930d8126990acda27dc76824970">
+        <source>In the shop the notice is shown at</source>
+        <target>W sklepie zawiadomienie ma szerokość</target>
+      </trans-unit>
+      <trans-unit id="487d40af5d53713c405cb3d152381013">
+        <source>Judge legibility at that width, not at full size.</source>
+        <target>Czytelność oceniaj w tej szerokości, a nie w pełnym rozmiarze.</target>
+      </trans-unit>
+      <trans-unit id="945d5e233cf7d6240f6b783b36a374ff">
+        <source>Left</source>
+        <target>Do lewej</target>
+      </trans-unit>
+      <trans-unit id="3a7417e5c79054abfe968529a32d481d">
+        <source>No frame</source>
+        <target>Bez ramki</target>
+      </trans-unit>
+      <trans-unit id="9ff24e871426f7f7d4c33acb82e3c067">
+        <source>Not every theme renders every position. If one of them shows nothing, try another or move the module from Design &gt; Positions.</source>
+        <target>Nie każdy szablon obsługuje każdą pozycję. Jeśli w którejś nic się nie pokazuje, wybierz inną albo przenieś moduł w Wygląd &gt; Pozycje.</target>
+      </trans-unit>
+      <trans-unit id="960560bf7db7819cf09ca46704385b56">
+        <source>Position on the product page</source>
+        <target>Pozycja na karcie produktu</target>
+      </trans-unit>
+      <trans-unit id="c7bc3fddddb62d5b656adc30cea77a55">
+        <source>Presentation</source>
+        <target>Wygląd</target>
+      </trans-unit>
+      <trans-unit id="9f46e77ff9e16f0bd620cb72cbad03c3">
+        <source>The frame around the notice. The notice itself never changes.</source>
+        <target>Ramka wokół zawiadomienia. Samo zawiadomienie nigdy się nie zmienia.</target>
+      </trans-unit>
+      <trans-unit id="4564b7308b0dcc56b3da82743b8ae2c8">
+        <source>The three presentations side by side, with the CSS of the shop. The one in use is marked; the notice inside is identical in all three.</source>
+        <target>Trzy warianty obok siebie, z CSS Twojego sklepu. Używany jest zaznaczony, a zawiadomienie w środku jest we wszystkich trzech identyczne.</target>
+      </trans-unit>
+      <trans-unit id="df6aa8fbf81d2d20657cc75b5f0e69d0">
+        <source>Thin frame only</source>
+        <target>Tylko cienka ramka</target>
+      </trans-unit>
+      <trans-unit id="f569043421b809e0448507e7d0a4e0b9">
+        <source>Under the product gallery</source>
+        <target>Pod galerią produktu</target>
+      </trans-unit>
+      <trans-unit id="ba11b8feb4e43d227dcabe6565836d24">
+        <source>in use</source>
+        <target>używany</target>
+      </trans-unit>
+      <trans-unit id="120f32f7d892411d037fd2f3be94bca9">
+        <source>The frame around the notice. The notice itself never changes. The wide band is meant for the bottom of the product page, where it has room.</source>
+        <target>Ramka wokół zawiadomienia. Samo zawiadomienie nigdy się nie zmienia. Szeroki pas jest przeznaczony na dół karty produktu, gdzie ma dość miejsca.</target>
+      </trans-unit>
+      <trans-unit id="0581775827049a71481f264bee631f05">
+        <source>Wide band with a heading beside it</source>
+        <target>Szeroki pas z nagłówkiem obok</target>
+      </trans-unit>
+      <trans-unit id="0118572b0c611d2befab429b2ecf496a">
+        <source>This is the official European Union notice on the legal guarantee of conformity, reproduced exactly as the Commission publishes it.</source>
+        <target>To oficjalne zawiadomienie Unii Europejskiej o odpowiedzialności za brak zgodności towaru z umową, odtworzone dokładnie tak, jak publikuje je Komisja.</target>
+      </trans-unit>
+      <trans-unit id="4dc8bdb70a383d9be59bc44a80dfc0fa">
+        <source>Your rights on this purchase</source>
+        <target>Twoje prawa przy tym zakupie</target>
+      </trans-unit>
+      <trans-unit id="d1b05e782be0b37dedd92cd687d9317e">
+        <source>Catalogue covered</source>
+        <target>Zakres katalogu</target>
+      </trans-unit>
+      <trans-unit id="02244ff888721e074621769d5232a0af">
+        <source>Categories covered</source>
+        <target>Objęte kategorie</target>
+      </trans-unit>
+      <trans-unit id="eb4eadf49e86517e562d8c451559472f">
+        <source>Categories left out</source>
+        <target>Wykluczone kategorie</target>
+      </trans-unit>
+      <trans-unit id="ef57b0faa1f7b81ff77f510e340971ac">
+        <source>Downloads and services are not goods under the sale of goods directive. Check your own catalogue before turning this on: a physical product flagged as virtual would lose the notice too.</source>
+        <target>Pliki do pobrania i usługi nie są towarami w rozumieniu dyrektywy o sprzedaży towarów. Zanim to włączysz, sprawdź swój katalog: produkt fizyczny oznaczony jako wirtualny też straciłby zawiadomienie.</target>
+      </trans-unit>
+      <trans-unit id="829fd3e0b70a894cf237f65a342c9f8b">
+        <source>Every product</source>
+        <target>Wszystkie produkty</target>
+      </trans-unit>
+      <trans-unit id="851ae55cc628b30b64247371766fc2ab">
+        <source>Leave virtual products out</source>
+        <target>Pomiń produkty wirtualne</target>
+      </trans-unit>
+      <trans-unit id="c43561c39c4e2f7f6bf0d8400c240707">
+        <source>Only the categories I choose</source>
+        <target>Tylko wybrane kategorie</target>
+      </trans-unit>
+      <trans-unit id="5ba56ad80aed01788b440d54ef7a78f1">
+        <source>Only used when the catalogue is limited to chosen categories.</source>
+        <target>Działa tylko wtedy, gdy katalog jest ograniczony do wybranych kategorii.</target>
+      </trans-unit>
+      <trans-unit id="d3bc3c743a1176bd7906e7fba24072b3">
+        <source>Product IDs separated by commas.</source>
+        <target>Identyfikatory produktów oddzielone przecinkami.</target>
+      </trans-unit>
+      <trans-unit id="8328332af67bc239c11bb7d25b0f3c9f">
+        <source>Products left out</source>
+        <target>Wykluczone produkty</target>
+      </trans-unit>
+      <trans-unit id="aec123d548a8a83c005cfab794df2180">
+        <source>The notice is mandatory on the sale of goods. Services and pure digital content are not goods, and that is the reason to leave part of the catalogue out.</source>
+        <target>Zawiadomienie jest obowiązkowe przy sprzedaży towarów. Usługi i treści czysto cyfrowe nie są towarami i właśnie dlatego część katalogu można pominąć.</target>
+      </trans-unit>
+      <trans-unit id="deeea13d202c9c7066c548e6287b633c">
+        <source>Wins over anything else: a product in one of these never shows the notice.</source>
+        <target>Ma pierwszeństwo przed wszystkim innym: produkt z tych kategorii nigdy nie pokazuje zawiadomienia.</target>
+      </trans-unit>
+      <trans-unit id="cf64937c7a882ce072e72cc1cdde4238">
+        <source>A durability guarantee earns a label only above two years.</source>
+        <target>Gwarancja trwałości dostaje etykietę dopiero powyżej dwóch lat.</target>
+      </trans-unit>
+      <trans-unit id="dd593f8a542ab628cbba98c709255e60">
+        <source>Add a rule</source>
+        <target>Dodaj regułę</target>
+      </trans-unit>
+      <trans-unit id="1d9432b1d2f4a541154b18c2e72f39ef">
+        <source>Applies by</source>
+        <target>Stosowana według</target>
+      </trans-unit>
+      <trans-unit id="1be6f9eb563f3bf85c78b4219bf09de9">
+        <source>Brand</source>
+        <target>Marka</target>
+      </trans-unit>
+      <trans-unit id="84be54bb4bd1b755a27d86388700d097">
+        <source>Brands</source>
+        <target>Marki</target>
+      </trans-unit>
+      <trans-unit id="af1b98adf7f686b84cd0b443e022b7a0">
+        <source>Categories</source>
+        <target>Kategorie</target>
+      </trans-unit>
+      <trans-unit id="3adbdb3ac060038aa0e6e6c138ef9873">
+        <source>Category</source>
+        <target>Kategoria</target>
+      </trans-unit>
+      <trans-unit id="84c1c5c723aa1d1ed70c7e3eda5d72ac">
+        <source>Choose at least one target for the rule.</source>
+        <target>Wybierz dla reguły co najmniej jeden cel.</target>
+      </trans-unit>
+      <trans-unit id="d3b206d196cd6be3a2764c1fb90b200f">
+        <source>Delete selected</source>
+        <target>Usuń zaznaczone</target>
+      </trans-unit>
+      <trans-unit id="171322029b260f77c88c0743cff4731c">
+        <source>Delete the selected rules?</source>
+        <target>Usunąć zaznaczone reguły?</target>
+      </trans-unit>
+      <trans-unit id="9974fe105de2e9c20d1b3f378c8d2db9">
+        <source>Durability guarantee rule</source>
+        <target>Reguła gwarancji trwałości</target>
+      </trans-unit>
+      <trans-unit id="25ccc7e578cd92490f01324f31f7c196">
+        <source>Durability guarantees</source>
+        <target>Gwarancje trwałości</target>
+      </trans-unit>
+      <trans-unit id="ce2c8aed9c2fa0cfbed56cbda4d8bf07">
+        <source>Empty</source>
+        <target>Puste</target>
+      </trans-unit>
+      <trans-unit id="00d23a76e43b46dae9ec7aa9dcbebb32">
+        <source>Enabled</source>
+        <target>Włączona</target>
+      </trans-unit>
+      <trans-unit id="3ba9e2524c3673ca9b3a3a2a16ccc808">
+        <source>From the product</source>
+        <target>Z produktu</target>
+      </trans-unit>
+      <trans-unit id="b718adec73e04ce3ec720dd11a06a308">
+        <source>ID</source>
+        <target>ID</target>
+      </trans-unit>
+      <trans-unit id="f51b44eafff2b8f798c9d95c5662ebfa">
+        <source>Leave it empty to use the brand of each product.</source>
+        <target>Zostaw puste, aby użyć marki każdego produktu.</target>
+      </trans-unit>
+      <trans-unit id="73cff11c9de2bd25aa9f07b6f7129ed2">
+        <source>Model identifier</source>
+        <target>Identyfikator modelu</target>
+      </trans-unit>
+      <trans-unit id="047f7a25f368a24593ab71d09bc0ca26">
+        <source>Only a name for you, so you can find it in the list.</source>
+        <target>To tylko nazwa dla Ciebie, żeby łatwo znaleźć regułę na liście.</target>
+      </trans-unit>
+      <trans-unit id="502996d9790340c5fd7b86a5b93b1c9f">
+        <source>Priority</source>
+        <target>Priorytet</target>
+      </trans-unit>
+      <trans-unit id="a6ad87aadc206f6491720e309821904a">
+        <source>Producer</source>
+        <target>Producent</target>
+      </trans-unit>
+      <trans-unit id="068f80c7519d0528fb08e82137a72131">
+        <source>Products</source>
+        <target>Produkty</target>
+      </trans-unit>
+      <trans-unit id="ab7a485ebe75b6dd7243ad719f23c7de">
+        <source>Rule</source>
+        <target>Reguła</target>
+      </trans-unit>
+      <trans-unit id="0134930cd8de5ba2ea50e5a843bea37d">
+        <source>Specific products</source>
+        <target>Wybrane produkty</target>
+      </trans-unit>
+      <trans-unit id="91fadc5613280f76b916f1fd236e43e9">
+        <source>Targets</source>
+        <target>Cele</target>
+      </trans-unit>
+      <trans-unit id="08c830d475295b77fbf0bbb2da7b6b72">
+        <source>The producer guarantee only earns a label above two years, because two is what the legal guarantee already covers.</source>
+        <target>Gwarancja producenta dostaje etykietę dopiero powyżej dwóch lat, bo dwa lata obejmuje już rękojmia.</target>
+      </trans-unit>
+      <trans-unit id="c5241f6d217cb7c2931620a592ba509f">
+        <source>When two rules match the same product, the higher priority wins.</source>
+        <target>Gdy do jednego produktu pasują dwie reguły, wygrywa ta z wyższym priorytetem.</target>
+      </trans-unit>
+      <trans-unit id="e4a00407f4e14849a66f076123f38494">
+        <source>Years</source>
+        <target>Lata</target>
+      </trans-unit>
+      <trans-unit id="8054c05eb89bb31453b5a0d763a96a75">
+        <source>A compact badge that opens the full label on the first click, hover or touch. The regulation allows this for the label only, never for the notice.</source>
+        <target>Mała plakietka, która przy pierwszym kliknięciu, najechaniu lub dotknięciu otwiera pełną etykietę. Rozporządzenie pozwala na to tylko w przypadku etykiety, nigdy zawiadomienia.</target>
+      </trans-unit>
+      <trans-unit id="2d81edfc914330957a41226ab832c473">
+        <source>Above the payment methods</source>
+        <target>Nad metodami płatności</target>
+      </trans-unit>
+      <trans-unit id="ffa5ab3a1e9acd5d9e842357fe3048b2">
+        <source>Attach it to the email as well</source>
+        <target>Dołącz je też do e-maila</target>
+      </trans-unit>
+      <trans-unit id="fd0216da0744a3c5504f7b871334b76d">
+        <source>Between 180 and 520.</source>
+        <target>Od 180 do 520.</target>
+      </trans-unit>
+      <trans-unit id="e80a3632cfb8578cd49629ecf0266be8">
+        <source>GARAN label: producer durability guarantee in years</source>
+        <target>Etykieta GARAN: gwarancja trwałości producenta w latach</target>
+      </trans-unit>
+      <trans-unit id="4436550732ba91aeef1f0a09a1191b6d">
+        <source>GARAN width in pixels</source>
+        <target>Szerokość GARAN w pikselach</target>
+      </trans-unit>
+      <trans-unit id="974ab6d5835cb5e996b71941bc0da69b">
+        <source>Half the inboxes block remote images. The attachment is what guarantees the notice actually arrives.</source>
+        <target>Połowa skrzynek pocztowych blokuje zdalne obrazy. Dopiero załącznik gwarantuje, że zawiadomienie naprawdę dotrze.</target>
+      </trans-unit>
+      <trans-unit id="ea571a8fd88daaff7f97e105fdd58667">
+        <source>In the order confirmation email</source>
+        <target>W e-mailu z potwierdzeniem zamówienia</target>
+      </trans-unit>
+      <trans-unit id="47e56e82574ec215cea329dfda43ccae">
+        <source>Nested display for GARAN</source>
+        <target>Wyświetlanie zagnieżdżone etykiety GARAN</target>
+      </trans-unit>
+      <trans-unit id="aebe0f3c53a0559fd8aa1482c23ebbcd">
+        <source>Only appears on products covered by a durability guarantee rule with all three fields resolved.</source>
+        <target>Pojawia się tylko przy produktach objętych regułą gwarancji trwałości z uzupełnionymi wszystkimi trzema polami.</target>
+      </trans-unit>
+      <trans-unit id="7401f196cb31060c9a813e9f429a77fe">
+        <source>Position in the checkout</source>
+        <target>Pozycja w procesie zamówienia</target>
+      </trans-unit>
+      <trans-unit id="e9850863e280484afa31d17f9caf5f7e">
+        <source>Position of the GARAN label</source>
+        <target>Pozycja etykiety GARAN</target>
+      </trans-unit>
+      <trans-unit id="3c5e3918666f7f53c99192a089690d5d">
+        <source>Producer guarantee in years</source>
+        <target>Gwarancja producenta w latach</target>
+      </trans-unit>
+      <trans-unit id="9483bb036143a3f0fa94b283daad11f7">
+        <source>Show the GARAN label</source>
+        <target>Pokazuj etykietę GARAN</target>
+      </trans-unit>
+      <trans-unit id="f430366701dccfb835d8d4bf93ec4759">
+        <source>The notice has to stay available to the customer after the purchase, and the confirmation email is the durable medium that already reaches everyone.</source>
+        <target>Zawiadomienie musi być dostępne dla klienta również po zakupie, a e-mail z potwierdzeniem to trwały nośnik, który i tak dociera do każdego.</target>
+      </trans-unit>
+      <trans-unit id="034499699d7472b703d441e41b29dc65">
+        <source>The order summary is visible from the first step. Above the payment methods the notice only appears once the customer has finished the address and shipping steps.</source>
+        <target>Podsumowanie zamówienia widać od pierwszego kroku. Nad metodami płatności zawiadomienie pojawia się dopiero wtedy, gdy klient przejdzie kroki adresu i dostawy.</target>
+      </trans-unit>
+      <trans-unit id="8c737371420d2f23acc894544ff36a2d">
+        <source>The regulation places it next to the image of the goods.</source>
+        <target>Rozporządzenie umieszcza ją obok zdjęcia towaru.</target>
+      </trans-unit>
+      <trans-unit id="88406801b21499a49d4d2dd1125bbeb9">
+        <source>Top of the order summary</source>
+        <target>Na górze podsumowania zamówienia</target>
+      </trans-unit>
+      <trans-unit id="c921f6f07b73fdb47059a76935f04c7f">
+        <source>It scans comfortably from</source>
+        <target>Bez problemu skanuje się od</target>
+      </trans-unit>
+      <trans-unit id="9c12f952ca3695bb3043ddcc0ceaaf80">
+        <source>QR code</source>
+        <target>Kod QR</target>
+      </trans-unit>
+      <trans-unit id="692a10031943c7f8c354df527cd487b0">
+        <source>The regulation requires the QR to be scannable with a standard phone in normal light, and that depends on the width you choose here, not on the artwork.</source>
+        <target>Rozporządzenie wymaga, aby kod QR dało się zeskanować zwykłym telefonem przy normalnym świetle. Decyduje o tym szerokość wybrana tutaj, a nie grafika.</target>
+      </trans-unit>
+      <trans-unit id="2342ffc35c91c94fe0adac32ff28c304">
+        <source>fine.</source>
+        <target>w porządku.</target>
+      </trans-unit>
+      <trans-unit id="2df7061a4899962434fd5bb14d4bcbd3">
+        <source>scans comfortably.</source>
+        <target>skanuje się bez problemu.</target>
+      </trans-unit>
+      <trans-unit id="513117b408b6056079d26db9c38c6e01">
+        <source>the notice</source>
+        <target>zawiadomienie</target>
+      </trans-unit>
+      <trans-unit id="5d3111ccfa36a024cbf24b0b303b3e5d">
+        <source>tight.</source>
+        <target>na granicy.</target>
+      </trans-unit>
+      <trans-unit id="95fe74e6eb2393e88eab06846a6a1500">
+        <source>tight: it scans on a good camera and fails on a mediocre one.</source>
+        <target>na granicy: dobry aparat go odczyta, przeciętny już nie.</target>
+      </trans-unit>
+      <trans-unit id="705b3b2b39b482727e66e23b225e44f5">
+        <source>too small, no phone will read it.</source>
+        <target>za mały, żaden telefon go nie odczyta.</target>
+      </trans-unit>
+      <trans-unit id="c024fb30de2d46675faa9cd23353acf9">
+        <source>too small.</source>
+        <target>za mały.</target>
+      </trans-unit>
+      <trans-unit id="804ccd6219996d12eda865d1c0707423">
+        <source>All shops</source>
+        <target>Wszystkie sklepy</target>
+      </trans-unit>
+      <trans-unit id="9f82518d468b9fee614fcc92f76bb163">
+        <source>Shop</source>
+        <target>Sklep</target>
+      </trans-unit>
+      <trans-unit id="9ff0c55a3be1bde86007ea783fe10e30">
+        <source>Choose a CSV file to import.</source>
+        <target>Wybierz plik CSV do importu.</target>
+      </trans-unit>
+      <trans-unit id="2f577cb84af79d69a15bf3c518cee480">
+        <source>The file could not be stored for review.</source>
+        <target>Nie udało się zapisać pliku do sprawdzenia.</target>
+      </trans-unit>
+      <trans-unit id="cadf15b7c4580b8a069ec0d9f8649d8d">
+        <source>The file has no rows.</source>
+        <target>Plik nie ma żadnych wierszy.</target>
+      </trans-unit>
+      <trans-unit id="dc34fec11da686609329d93f0df5cea8">
+        <source>The file to import is no longer available. Upload it again.</source>
+        <target>Plik do importu nie jest już dostępny. Wgraj go ponownie.</target>
+      </trans-unit>
+      <trans-unit id="14a25a47b074b9f986276b40f3d6e8de">
+        <source>Import finished: %1$d rules created, %2$d updated, %3$d skipped.</source>
+        <target>Import zakończony. Utworzone reguły: %1$d, zaktualizowane: %2$d, pominięte: %3$d.</target>
+      </trans-unit>
+      <trans-unit id="3629d01920a945712d30867ceba48ef3">
+        <source>Export to CSV</source>
+        <target>Eksportuj do CSV</target>
+      </trans-unit>
+      <trans-unit id="ccab070da5c1f82a343ad8c2cf3a2649">
+        <source>The file could not be read.</source>
+        <target>Nie udało się odczytać pliku.</target>
+      </trans-unit>
+      <trans-unit id="f09bc49e98e94cb04dc058087fbb3878">
+        <source>The file is empty.</source>
+        <target>Plik jest pusty.</target>
+      </trans-unit>
+      <trans-unit id="d585ae7eeef3f98e0493115622af375c">
+        <source>The file is missing columns.</source>
+        <target>W pliku brakuje kolumn.</target>
+      </trans-unit>
+      <trans-unit id="c811ff138693f351361819d6dd2721d6">
+        <source>The rule needs a name.</source>
+        <target>Reguła musi mieć nazwę.</target>
+      </trans-unit>
+      <trans-unit id="28fd2bc0f08e526bfcb03139e2f716ad">
+        <source>Unknown filter type.</source>
+        <target>Nieznany typ filtra.</target>
+      </trans-unit>
+      <trans-unit id="fca84b62d304b40b027ea2d985356cbb">
+        <source>The rule has no targets.</source>
+        <target>Reguła nie ma celów.</target>
+      </trans-unit>
+      <trans-unit id="bca874269b5b6ac5354f2acdbf169015">
+        <source>The file repeats this rule name for the same shop.</source>
+        <target>Ta nazwa reguły powtarza się w pliku dla tego samego sklepu.</target>
+      </trans-unit>
+      <trans-unit id="67cf528135aac224ea9cf00ea50c390b">
+        <source>Unknown shop.</source>
+        <target>Nieznany sklep.</target>
+      </trans-unit>
+      <trans-unit id="5f57999ee857a3fec2e02b5e52393a3b">
+        <source>Rules by spreadsheet</source>
+        <target>Reguły z arkusza kalkulacyjnego</target>
+      </trans-unit>
+      <trans-unit id="d7412a77783fe2a44dd9ba02377bde28">
+        <source>Export what you already have, edit it in your spreadsheet and upload it back. A rule is recognised by its name within its shop, so importing the same file twice updates the same rules instead of duplicating them.</source>
+        <target>Wyeksportuj to, co już masz, edytuj w arkuszu kalkulacyjnym i wgraj z powrotem. Reguła jest rozpoznawana po nazwie w obrębie swojego sklepu, więc dwukrotny import tego samego pliku aktualizuje te same reguły, zamiast je duplikować.</target>
+      </trans-unit>
+      <trans-unit id="4045ea6519104a21bb85547a7a276906">
+        <source>CSV separated by ; or , in UTF-8. Columns:</source>
+        <target>CSV rozdzielany znakiem ; lub , w kodowaniu UTF-8. Kolumny:</target>
+      </trans-unit>
+      <trans-unit id="8a112e579e4cf996e8e3dfa1be7b9837">
+        <source>Review the file</source>
+        <target>Sprawdź plik</target>
+      </trans-unit>
+      <trans-unit id="48bd88ebad13474399d666c915c9c2ad">
+        <source>Download template</source>
+        <target>Pobierz wzór</target>
+      </trans-unit>
+      <trans-unit id="aa15fa811ab1f60875ddadb25eb533f4">
+        <source>Export rules</source>
+        <target>Eksportuj reguły</target>
+      </trans-unit>
+      <trans-unit id="22af645d1859cb5ca6da0c484f1f37ea">
+        <source>new</source>
+        <target>nowe</target>
+      </trans-unit>
+      <trans-unit id="0f81d52e06caaa4860887488d18271c7">
+        <source>updated</source>
+        <target>zaktualizowane</target>
+      </trans-unit>
+      <trans-unit id="e52e279299e912838f689d4380c81f4a">
+        <source>skipped</source>
+        <target>pominięte</target>
+      </trans-unit>
+      <trans-unit id="f699b0c0b50ad9ba3e5f5906b7fa4bbd">
+        <source>Nothing has been written yet.</source>
+        <target>Nic jeszcze nie zostało zapisane.</target>
+      </trans-unit>
+      <trans-unit id="8eea62084ca7e541d918e823422bd82e">
+        <source>Result</source>
+        <target>Wynik</target>
+      </trans-unit>
+      <trans-unit id="ee5be93eeb4215803d7127570490b998">
+        <source>Will be created</source>
+        <target>Zostanie utworzona</target>
+      </trans-unit>
+      <trans-unit id="2bf7e081fb977f1f869569fdc3a2a030">
+        <source>Will be updated</source>
+        <target>Zostanie zaktualizowana</target>
+      </trans-unit>
+      <trans-unit id="d9c8f187972e6320a34e9c40b4cba605">
+        <source>Skipped</source>
+        <target>Pominięta</target>
+      </trans-unit>
+      <trans-unit id="834728074e2c8c581428829a6fc33924">
+        <source>Import these rules</source>
+        <target>Zaimportuj te reguły</target>
+      </trans-unit>
+      <trans-unit id="a2895c99dc13e6860c02bff5d12c4f02">
+        <source>scannable</source>
+        <target>da się zeskanować</target>
+      </trans-unit>
+      <trans-unit id="0423fa423baf1ea8139f6662869faf2f">
+        <source>tight</source>
+        <target>na granicy</target>
+      </trans-unit>
+      <trans-unit id="6a3f0eb6d9c4fa20039a170c29be7100">
+        <source>too small</source>
+        <target>za mały</target>
+      </trans-unit>
+      <trans-unit id="202d1b1a0b046cef73f6947a3e831e0f">
+        <source>Being served</source>
+        <target>Wyświetlane</target>
+      </trans-unit>
+      <trans-unit id="d15305d7a4e34e02489c74a5ef542f36">
+        <source>Off</source>
+        <target>Wyłączone</target>
+      </trans-unit>
+      <trans-unit id="3a08e2e340ab29fd9263af48193cbf8e">
+        <source>Languages</source>
+        <target>Języki</target>
+      </trans-unit>
+      <trans-unit id="fb54c8d2a4bda62f5b69853e53901ee9">
+        <source>GARAN rules</source>
+        <target>Reguły GARAN</target>
+      </trans-unit>
+      <trans-unit id="d004dd7c7a784e356b9181c8c8619cf9">
+        <source>The notice is served exactly as the Official Journal publishes it; what you set here is where it goes and how wide.</source>
+        <target>Zawiadomienie jest wyświetlane dokładnie tak, jak publikuje je Dziennik Urzędowy. Tutaj ustawiasz tylko, gdzie się pojawia i jaką ma szerokość.</target>
+      </trans-unit>
+      <trans-unit id="bc30065d6c08bac1c69a56f200a675a3">
+        <source>The badge is the nested figure of Annex II itself, and the full label opens on the first click, hover or touch. The regulation grants this to the label only, never to the notice.</source>
+        <target>Plakietka to sama zagnieżdżona grafika z załącznika II, a pełna etykieta otwiera się przy pierwszym kliknięciu, najechaniu lub dotknięciu. Rozporządzenie pozwala na to tylko w przypadku etykiety, nigdy zawiadomienia.</target>
+      </trans-unit>
+      <trans-unit id="5038ee319b46c7620d5630a0869f6a46">
+        <source>It is already being served</source>
+        <target>Już jest wyświetlane</target>
+      </trans-unit>
+      <trans-unit id="ffc7a0bf7447d08a298315ac28725783">
+        <source>The official notice travels inside the module in the 24 EU languages. Check below that your shop languages are covered and that the QR code scans.</source>
+        <target>Oficjalne zawiadomienie jest w module we wszystkich 24 językach UE. Sprawdź poniżej, czy języki Twojego sklepu są uwzględnione i czy kod QR się skanuje.</target>
+      </trans-unit>
+      <trans-unit id="b1c93b48e60795957874ddb35c1bff67">
+        <source>Choose how it looks</source>
+        <target>Wybierz wygląd</target>
+      </trans-unit>
+      <trans-unit id="50cfa24c243d3c2cea536d6adf320974">
+        <source>Frame, position and width, so it reads as part of your theme.</source>
+        <target>Ramka, pozycja i szerokość, żeby zawiadomienie wyglądało jak część Twojego szablonu.</target>
+      </trans-unit>
+      <trans-unit id="dc4b53c02cc685bdb15eb9411fa64f22">
+        <source>Narrow the catalogue, if you need to</source>
+        <target>Zawęź katalog, jeśli potrzebujesz</target>
+      </trans-unit>
+      <trans-unit id="17f169064b421cb40630a83f8e30cfa6">
+        <source>Services and digital content are not goods: leave them out by category or by product.</source>
+        <target>Usługi i treści cyfrowe nie są towarami: wyklucz je według kategorii lub produktu.</target>
+      </trans-unit>
+      <trans-unit id="90c4f4678d02519857e5d18fcca105ba">
+        <source>Add producer guarantees, if there are any</source>
+        <target>Dodaj gwarancje producenta, jeśli jakieś są</target>
+      </trans-unit>
+      <trans-unit id="6cd235b2c6ae8aeb1363dd3186de3448">
+        <source>Only for products the producer covers for more than two years, free of charge. One rule by brand or category is enough.</source>
+        <target>Tylko dla produktów, które producent obejmuje bezpłatną gwarancją na ponad dwa lata. Wystarczy jedna reguła na markę lub kategorię.</target>
+      </trans-unit>
+      <trans-unit id="9c62fbb5e8bc787487b4de5f3d9ddb5c">
+        <source>More from BK Modules</source>
+        <target>Więcej od BK Modules</target>
+      </trans-unit>
+      <trans-unit id="ad119d5ea30f6c26b58e0af5bc43c9fe">
+        <source>Contact support</source>
+        <target>Skontaktuj się z pomocą techniczną</target>
+      </trans-unit>
+      <trans-unit id="dc595aa2d05d211629633762f27a53e0">
+        <source>My licenses and downloads</source>
+        <target>Moje licencje i pobrania</target>
+      </trans-unit>
+      <trans-unit id="12297dfe16dcad97bde64053872f380e">
+        <source>My licences and downloads</source>
+        <target>Moje licencje i pobrania</target>
+      </trans-unit>
+      <trans-unit id="2ddf8a5e8b8e9212c3f8a5fc2fd720d7">
+        <source>Guides and news</source>
+        <target>Poradniki i nowości</target>
+      </trans-unit>
+      <trans-unit id="4cc5ca399c9c71a84c69cfc612251805">
+        <source>Other BK Modules modules</source>
+        <target>Inne moduły BK Modules</target>
+      </trans-unit>
+      <trans-unit id="555d9e486fc0ff4e1fcd8486b1601c25">
+        <source>View the module</source>
+        <target>Zobacz moduł</target>
+      </trans-unit>
+      <trans-unit id="2cd1992e0356c17be8d3e96a39d84804">
+        <source>See the module</source>
+        <target>Zobacz moduł</target>
+      </trans-unit>
+      <trans-unit id="bb5cf8edf3e6c94e11597e754cefaa15">
+        <source>Latest blog posts</source>
+        <target>Najnowsze wpisy na blogu</target>
+      </trans-unit>
+      <trans-unit id="76ab6c81133e3493e8dadf59e7712738">
+        <source>The latest published version could not be checked right now.</source>
+        <target>Nie udało się teraz sprawdzić najnowszej opublikowanej wersji.</target>
+      </trans-unit>
+      <trans-unit id="a0d5a7fbab28816e8a58b3f5e2555c0e">
+        <source>You have version %installed%; the latest published version is %latest%.</source>
+        <target>Masz wersję %installed%, a najnowsza opublikowana to %latest%.</target>
+      </trans-unit>
+      <trans-unit id="bac630adb4d5cd6ed5c91c79ad168a1d">
+        <source>Your module is up to date.</source>
+        <target>Twój moduł jest aktualny.</target>
+      </trans-unit>
+      <trans-unit id="a1f2061c8613565d6bab38a126051a35">
+        <source>Get the update</source>
+        <target>Pobierz aktualizację</target>
+      </trans-unit>
+      <trans-unit id="e0232916f003ab14762b75e8b3c9cbd2">
+        <source>There is a newer version of this module</source>
+        <target>Dostępna jest nowsza wersja tego modułu</target>
+      </trans-unit>
+      <trans-unit id="718472c52692b810f48dc6664daa1b3f">
+        <source>Show the label right before the order button</source>
+        <target>Pokazuj etykietę tuż przed przyciskiem zamówienia</target>
+      </trans-unit>
+      <trans-unit id="a7c76e003bcb33504f72c2011aeabd8b">
+        <source>Each product in the cart that has a label shows it in the last checkout step, under its name. The law requires it there: § 312j BGB (DE), § 8 FAGG (AT), art. 51 Codice del consumo (IT).</source>
+        <target>Każdy produkt w koszyku, który ma etykietę, pokazuje ją pod swoją nazwą w ostatnim kroku zamówienia. Tam wymaga jej prawo: § 312j BGB (DE), § 8 FAGG (AT), art. 51 Codice del consumo (IT).</target>
+      </trans-unit>
+      <trans-unit id="111bb8851b3494ed13cad06b75ea9f67">
+        <source>Position before the order button</source>
+        <target>Pozycja przed przyciskiem zamówienia</target>
+      </trans-unit>
+      <trans-unit id="a7bb1014add948943f9c0ad432757cfc">
+        <source>Above the order button — PrestaShop 8 and 9 themes</source>
+        <target>Nad przyciskiem zamówienia — szablony PrestaShop 8 i 9</target>
+      </trans-unit>
+      <trans-unit id="41cb09ced212de16d2dbca8db0fead6b">
+        <source>Top of the payment step — any theme, 1.7 included</source>
+        <target>Na górze kroku płatności — każdy szablon, także 1.7</target>
+      </trans-unit>
+      <trans-unit id="3308888d4646ca5ffc540594b7bf651a">
+        <source>The PrestaShop 1.7 themes have no spot above the button: there the label would not show. If it does not appear in the last step of your checkout, choose the top of the payment step.</source>
+        <target>Szablony PrestaShop 1.7 nie mają miejsca nad przyciskiem, więc tam etykieta by się nie pokazała. Jeśli nie widzisz jej w ostatnim kroku zamówienia, wybierz górę kroku płatności.</target>
+      </trans-unit>
+      <trans-unit id="5009e1070e5138d1308165bc75e5706b">
+        <source>Software updates</source>
+        <target>Aktualizacje oprogramowania</target>
+      </trans-unit>
+      <trans-unit id="84a14caaa60228a9c8c3e25895766672">
+        <source>Spare parts: availability</source>
+        <target>Części zamienne: dostępność</target>
+      </trans-unit>
+      <trans-unit id="03a0deafd647afbf186ed9f8ff23a3a5">
+        <source>Spare parts: estimated cost</source>
+        <target>Części zamienne: szacunkowy koszt</target>
+      </trans-unit>
+      <trans-unit id="056769dc6ef1b1dfca1d982225630440">
+        <source>Spare parts: how to order</source>
+        <target>Części zamienne: jak zamówić</target>
+      </trans-unit>
+      <trans-unit id="fa158bd4c457ebfc40b1d4853f234a1f">
+        <source>Repair and maintenance instructions</source>
+        <target>Instrukcje naprawy i konserwacji</target>
+      </trans-unit>
+      <trans-unit id="e7d3a5ee56354740cfa75b29ee3f1f5b">
+        <source>Repair restrictions</source>
+        <target>Ograniczenia napraw</target>
+      </trans-unit>
+      <trans-unit id="86730d7947a117f6c049cfe444cff01f">
+        <source>%d years</source>
+        <target>Liczba lat: %d</target>
+      </trans-unit>
+      <trans-unit id="ddec1b7b0d7c6763166ff1f5ca5130ce">
+        <source>Add what the producer says about software updates and repair, if it says it</source>
+        <target>Dodaj, co producent podaje o aktualizacjach oprogramowania i naprawie, jeśli coś podaje</target>
+      </trans-unit>
+      <trans-unit id="277905110963cc4567aa017979907ede">
+        <source>An empty text is not shown, in that language only. Addresses starting with https:// become links.</source>
+        <target>Pusty tekst nie jest pokazywany, i to tylko w tym jednym języku. Adresy zaczynające się od https:// stają się linkami.</target>
+      </trans-unit>
+      <trans-unit id="4a4e70769f7cae7cf2e4de90bcaa90d7">
+        <source>Between 1 and %d.</source>
+        <target>Od 1 do %d.</target>
+      </trans-unit>
+      <trans-unit id="4a249d60ba1ed510cced6d1e9307cbc2">
+        <source>EU repairability score</source>
+        <target>Wskaźnik naprawialności UE</target>
+      </trans-unit>
+      <trans-unit id="403bc0ead5fc4f1fdd92f47fc07fdd91">
+        <source>For a number of years</source>
+        <target>Przez określoną liczbę lat</target>
+      </trans-unit>
+      <trans-unit id="0f8b596e40286b9c13eede7e23cc69d5">
+        <source>Germany, Austria and Italy require it when the producer provides it: how long software updates last, the EU repairability score or how to get spare parts. One rule by brand is usually enough; a product rule can add its own update date.</source>
+        <target>Niemcy, Austria i Włochy tego wymagają, gdy producent podaje te dane: jak długo są dostępne aktualizacje oprogramowania, wskaźnik naprawialności UE albo jak zdobyć części zamienne. Zwykle wystarczy jedna reguła na markę, a reguła produktu może dodać własną datę aktualizacji.</target>
+      </trans-unit>
+      <trans-unit id="110a8c93d2975b36860d44527742bed0">
+        <source>Inherit: what another matching rule says, for example the brand rule</source>
+        <target>Dziedzicz: to, co mówi inna pasująca reguła, na przykład reguła marki</target>
+      </trans-unit>
+      <trans-unit id="3693890be222a98a638ed8a36b343155">
+        <source>Inherits</source>
+        <target>Dziedziczy</target>
+      </trans-unit>
+      <trans-unit id="0af5e330d5b142351d52e06ceff07692">
+        <source>Leave it empty if this rule says nothing about the GARAN label. Otherwise 3 or more: the label only exists above the two years the legal guarantee already covers.</source>
+        <target>Zostaw puste, jeśli ta reguła nie dotyczy etykiety GARAN. W przeciwnym razie 3 lub więcej: etykieta istnieje tylko powyżej dwóch lat, które obejmuje już rękojmia.</target>
+      </trans-unit>
+      <trans-unit id="0d2fa3c19c7190a5c4d5e46733bac478">
+        <source>Not applicable, or the manufacturer does not provide it: nothing is shown</source>
+        <target>Nie dotyczy albo producent tego nie podaje: nic nie jest pokazywane</target>
+      </trans-unit>
+      <trans-unit id="34fac42b8df8fffbdf65a132304f46fa">
+        <source>Not provided</source>
+        <target>Nie podano</target>
+      </trans-unit>
+      <trans-unit id="198e7d5986570ba35803ba35fa090105">
+        <source>Only a durability guarantee the producer gives free of charge, on the whole product and for more than two years. Art. 246a § 1 Abs. 1 Nr. 11a EGBGB (DE), § 4 Abs. 1 Z 12a FAGG (AT), art. 49 c.1 lett. n-bis Codice del consumo (IT).</source>
+        <target>Tylko bezpłatna gwarancja trwałości udzielana przez producenta na cały produkt i na ponad dwa lata. Art. 246a § 1 Abs. 1 Nr. 11a EGBGB (DE), § 4 Abs. 1 Z 12a FAGG (AT), art. 49 c.1 lett. n-bis Codice del consumo (IT).</target>
+      </trans-unit>
+      <trans-unit id="503bffda6cb655074583a8822a2af67b">
+        <source>Producer data</source>
+        <target>Dane producenta</target>
+      </trans-unit>
+      <trans-unit id="140e0f4dccb53a827717209a86611808">
+        <source>Producer data rule</source>
+        <target>Reguła danych producenta</target>
+      </trans-unit>
+      <trans-unit id="f3fd5defcaadcc4c94948b5228500e0f">
+        <source>Producer durability guarantee (GARAN)</source>
+        <target>Gwarancja trwałości producenta (GARAN)</target>
+      </trans-unit>
+      <trans-unit id="0493d27e20d11e356e53e0a730b0ad08">
+        <source>Repair</source>
+        <target>Naprawa</target>
+      </trans-unit>
+      <trans-unit id="495fa1cb0d48559bead6b7f989dc39db">
+        <source>Score %s</source>
+        <target>Wskaźnik %s</target>
+      </trans-unit>
+      <trans-unit id="c693b5f73554eea9736c504349d7804e">
+        <source>Show software updates and repair</source>
+        <target>Pokazuj aktualizacje oprogramowania i naprawę</target>
+      </trans-unit>
+      <trans-unit id="6dee4e96e197cf76d50500d7fd8bb2ba">
+        <source>Some texts are missing in %s: customers browsing in those languages do not see those lines.</source>
+        <target>Brakuje niektórych tekstów w językach: %s. Klienci przeglądający sklep w tych językach nie widzą tych wierszy.</target>
+      </trans-unit>
+      <trans-unit id="54d68cbe22afdbe66dcbedc7048e5ad4">
+        <source>Spare parts</source>
+        <target>Części zamienne</target>
+      </trans-unit>
+      <trans-unit id="aef6dd9cbe8f9b395287a492dbab363b">
+        <source>Spare parts and repair information, when there is no EU score</source>
+        <target>Informacje o częściach zamiennych i naprawie, gdy nie ma wskaźnika UE</target>
+      </trans-unit>
+      <trans-unit id="f7790acc630206d62214b1ac804fc69f">
+        <source>The A to E class of the EU energy label of smartphones and tablets (Regulation (EU) 2023/1669). National scores, such as the French index, do not count.</source>
+        <target>Klasa od A do E z unijnej etykiety energetycznej smartfonów i tabletów (rozporządzenie (UE) 2023/1669). Wskaźniki krajowe, takie jak francuski, się nie liczą.</target>
+      </trans-unit>
+      <trans-unit id="e3e7212922d2b2f0a98fe0de2ab91882">
+        <source>The EU repairability score where one applies; otherwise, when the producer makes it available, spare parts and repair information. Art. 246a § 1 Abs. 1 Nr. 20 and 21 EGBGB (DE), § 4 Abs. 1 Z 20 and 21 FAGG (AT), art. 49 c.1 lett. v-bis and v-ter Codice del consumo (IT).</source>
+        <target>Wskaźnik naprawialności UE tam, gdzie obowiązuje. W pozostałych przypadkach, jeśli producent je udostępnia, informacje o częściach zamiennych i naprawie. Art. 246a § 1 Abs. 1 Nr. 20 i 21 EGBGB (DE), § 4 Abs. 1 Z 20 i 21 FAGG (AT), art. 49 c.1 lett. v-bis i v-ter Codice del consumo (IT).</target>
+      </trans-unit>
+      <trans-unit id="73e92b3c8e7677fda74ac1ac660f50ff">
+        <source>The law asks for it before the customer is bound by the order: next to the purchase is where it gets read.</source>
+        <target>Prawo wymaga tej informacji, zanim zamówienie zacznie wiązać klienta: obok zakupu klient naprawdę ją przeczyta.</target>
+      </trans-unit>
+      <trans-unit id="445f956e3d22384f44c5c474ef5cf019">
+        <source>The minimum period during which the producer or provider supplies software updates, as a date or as a number of years, when they make it available. Art. 246a § 1 Abs. 1 Nr. 11c EGBGB (DE), § 4 Abs. 1 Z 12d FAGG (AT), art. 49 c.1 lett. n-quater Codice del consumo (IT).</source>
+        <target>Minimalny okres, w którym producent lub dostawca udostępnia aktualizacje oprogramowania, jako data lub liczba lat, jeśli podaje tę informację. Art. 246a § 1 Abs. 1 Nr. 11c EGBGB (DE), § 4 Abs. 1 Z 12d FAGG (AT), art. 49 c.1 lett. n-quater Codice del consumo (IT).</target>
+      </trans-unit>
+      <trans-unit id="5ff3c6978f87d96febfdc8ed3899a97e">
+        <source>Unchanged</source>
+        <target>Bez zmian</target>
+      </trans-unit>
+      <trans-unit id="b141fe457d6c5b21414ede82f9695c1b">
+        <source>Until %s</source>
+        <target>Do %s</target>
+      </trans-unit>
+      <trans-unit id="0289e7176947b928e5b9cac7dba304a5">
+        <source>Until a date</source>
+        <target>Do określonej daty</target>
+      </trans-unit>
+      <trans-unit id="d6f3d9c2fef81e227d86d9215d24e089">
+        <source>Updates and repair</source>
+        <target>Aktualizacje i naprawa</target>
+      </trans-unit>
+      <trans-unit id="7e138d1a99391505d9c56f6798730c7d">
+        <source>Updates at least until</source>
+        <target>Aktualizacje co najmniej do</target>
+      </trans-unit>
+      <trans-unit id="3c048881fcd5a07ee3fd19dc5f84622c">
+        <source>Updates for at least, in years</source>
+        <target>Aktualizacje przez co najmniej (lata)</target>
+      </trans-unit>
+      <trans-unit id="fc12f0c0311aaadda04acd0730d33a5c">
+        <source>What the producer states about software updates, the EU repairability score or spare parts, on the product page before the purchase and again in the order confirmation email. Only products covered by a producer data rule show it.</source>
+        <target>To, co producent podaje o aktualizacjach oprogramowania, wskaźniku naprawialności UE lub częściach zamiennych, na karcie produktu przed zakupem i ponownie w e-mailu z potwierdzeniem zamówienia. Pokazują to tylko produkty objęte regułą danych producenta.</target>
+      </trans-unit>
+      <trans-unit id="c91fde0be0cf3e1b6dd10b8ea4f0cb09">
+        <source>What you enter here is shown to your customers before they buy and again in the order confirmation, and becomes part of the contract (§ 312d BGB, § 4 Abs. 4 FAGG, art. 49 c.5 Codice del consumo). Enter only what the manufacturer or provider states.</source>
+        <target>To, co tu wpiszesz, klienci zobaczą przed zakupem i ponownie w potwierdzeniu zamówienia, i staje się to częścią umowy (§ 312d BGB, § 4 Abs. 4 FAGG, art. 49 c.5 Codice del consumo). Wpisuj tylko to, co podaje producent lub dostawca.</target>
+      </trans-unit>
+      <trans-unit id="c1c881b7f9c8e4ce0ee467a4ad928389">
+        <source>Your checkout shows the final order summary (Shop Parameters &gt; Order Settings), and the themes place the spot above the button before that summary: the label heads the order review and the summary sits between it and the button. Turn the final summary off if you want the label right above the button.</source>
+        <target>Twój proces zamówienia pokazuje końcowe podsumowanie zamówienia (Preferencje &gt; Zamówienia), a szablony umieszczają miejsce nad przyciskiem przed tym podsumowaniem: etykieta otwiera przegląd zamówienia, a podsumowanie stoi między nią a przyciskiem. Wyłącz końcowe podsumowanie, jeśli chcesz mieć etykietę tuż nad przyciskiem.</target>
+      </trans-unit>
+      <trans-unit id="5b5b8ddeb2de6a5bb73e221d97378916">
+        <source>missing in %s</source>
+        <target>brak w: %s</target>
+      </trans-unit>
+      <trans-unit id="92ab49d01bed1a1f3ef6258f2203f675">
+        <source>updates: empty, none, a date (2031-12-31 or 31.12.2031) or a number of years. repair: empty, none or the EU score A to E; empty with any spare parts text means spare parts and repair. A column missing from the file is left as it is.</source>
+        <target>updates: puste, none, data (2031-12-31 lub 31.12.2031) albo liczba lat. repair: puste, none albo wskaźnik UE od A do E. Puste z jakimkolwiek tekstem o częściach oznacza części zamienne i naprawę. Kolumna, której brak w pliku, pozostaje bez zmian.</target>
+      </trans-unit>
+      <trans-unit id="211c638c2ee357e3ee7bd255235befe2">
+        <source>Unknown software updates option.</source>
+        <target>Nieznana opcja aktualizacji oprogramowania.</target>
+      </trans-unit>
+      <trans-unit id="fa2df9a4a22627f0a5015ef6cd61a472">
+        <source>Enter a valid date for the software updates.</source>
+        <target>Podaj prawidłową datę aktualizacji oprogramowania.</target>
+      </trans-unit>
+      <trans-unit id="a8360c113b53172557d25696633bbcec">
+        <source>Software updates take between 1 and 30 years.</source>
+        <target>Aktualizacje oprogramowania mogą trwać od 1 do 30 lat.</target>
+      </trans-unit>
+      <trans-unit id="3913eeefa0a9f16d130ff30648edbd31">
+        <source>Unknown repair option.</source>
+        <target>Nieznana opcja naprawy.</target>
+      </trans-unit>
+      <trans-unit id="d5789b70f5de74629e44284a50e7597d">
+        <source>Choose the EU repairability score, from A to E.</source>
+        <target>Wybierz wskaźnik naprawialności UE, od A do E.</target>
+      </trans-unit>
+      <trans-unit id="2d4b14c41a7fb2aa2af113e4fc6eb362">
+        <source>Write at least one spare parts or repair text.</source>
+        <target>Wpisz co najmniej jeden tekst o częściach zamiennych lub naprawie.</target>
+      </trans-unit>
+      <trans-unit id="7d0c1de987d928b356017ca3edde7040">
+        <source>The rule says nothing yet: give it GARAN years, software updates or repair.</source>
+        <target>Reguła jeszcze nic nie określa: podaj lata GARAN, aktualizacje oprogramowania lub naprawę.</target>
+      </trans-unit>
+      <trans-unit id="c4b6c24fe32980909e1622763bfcdd4c">
+        <source>A spare parts or repair text is longer than 512 characters.</source>
+        <target>Któryś tekst o częściach zamiennych lub naprawie ma ponad 512 znaków.</target>
+      </trans-unit>
+      <trans-unit id="a8567ec8887eb41c7870b3a624524a46">
+        <source>Catalogue</source>
+        <target>Katalog</target>
+      </trans-unit>
+      <trans-unit id="c0463f00683634bcc85fe86cb46f5068">
+        <source>EU guarantee notice</source>
+        <target>Zawiadomienie o rękojmi UE</target>
+      </trans-unit>
+      <trans-unit id="ce8ae9da5b7cd6c3df2929543a9af92d">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="6169a4647c2f87a45821bae1ada6aabe">
+        <source>Pick one. They are drawn with the CSS of your shop; the notice inside is identical in all of them.</source>
+        <target>Wybierz jeden. Są rysowane z CSS Twojego sklepu, a zawiadomienie w środku jest we wszystkich identyczne.</target>
+      </trans-unit>
+      <trans-unit id="1063e38cb53d94d386f21227fcd84717">
+        <source>Remove</source>
+        <target>Usuń</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="61feb7a4678a542bfd73a5458717028e">
+        <source>Type a product name or reference</source>
+        <target>Wpisz nazwę lub indeks produktu</target>
+      </trans-unit>
+      <trans-unit id="3db15d6b2a58b0c9ba74315fc13f8b8d">
+        <source>The most specific rule wins on its own: a product rule over a brand rule, and a brand rule over a category rule, block by block, so a product rule with only an update date still takes the repair from its brand rule. Priority only decides between two rules of the same kind; on a tie, the oldest.</source>
+        <target>Najbardziej szczegółowa reguła wygrywa sama: reguła produktu przed regułą marki, a reguła marki przed regułą kategorii, blok po bloku. Dzięki temu reguła produktu z samą datą aktualizacji i tak bierze naprawę z reguły marki. Priorytet rozstrzyga tylko między dwiema regułami tego samego rodzaju, a przy remisie wygrywa najstarsza.</target>
+      </trans-unit>
+      <trans-unit id="65c9e6ee7ce929e88b0304b90fdf0f98">
+        <source>Between two rules of the same kind, the one for this shop wins over the one for all shops.</source>
+        <target>Spośród dwóch reguł tego samego rodzaju reguła dla tego sklepu wygrywa z regułą dla wszystkich sklepów.</target>
+      </trans-unit>
+      <trans-unit id="f27a80d684e279e2727a123e7690799a">
+        <source>This version of PrestaShop does not let modules attach files to its emails: the notice travels in the body of the email, as an image and as a link to the official file.</source>
+        <target>Ta wersja PrestaShop nie pozwala modułom dołączać plików do e-maili: zawiadomienie trafia do treści wiadomości jako obraz i link do oficjalnego pliku.</target>
+      </trans-unit>
+      <trans-unit id="561680f7db85ee72b29a909a34fdbcfd">
+        <source>Leave it empty to use the MPN of each combination, or of the product when the combination has none. A rule covering several models needs it empty, or they would all claim the same one.</source>
+        <target>Zostaw puste, aby użyć MPN każdej kombinacji albo produktu, gdy kombinacja go nie ma. Reguła obejmująca kilka modeli musi mieć to pole puste, inaczej wszystkie dostałyby ten sam identyfikator.</target>
+      </trans-unit>
+      <trans-unit id="0cbaa2e51f61a4141f2c806ff93dc67f">
+        <source>Specific combinations</source>
+        <target>Wybrane kombinacje</target>
+      </trans-unit>
+      <trans-unit id="b9208b03bcc9eb4a336258dcdcb66207">
+        <source>Combinations</source>
+        <target>Kombinacje</target>
+      </trans-unit>
+      <trans-unit id="f47bc990cd95c10ee03b84320483fa8e">
+        <source>For a variant that is another model or has another guarantee, for example the 1 TB version with its own part number. A combination rule only sets the GARAN label and wins over the rule of its product.</source>
+        <target>Dla wariantu, który jest innym modelem lub ma inną gwarancję, na przykład wersji 1 TB z własnym numerem części. Reguła kombinacji ustawia tylko etykietę GARAN i ma pierwszeństwo przed regułą swojego produktu.</target>
+      </trans-unit>
+      <trans-unit id="3a6237857dbb52fade9097d4c60962d8">
+        <source>Type a product name, a combination or a reference</source>
+        <target>Wpisz nazwę produktu, kombinację lub indeks</target>
+      </trans-unit>
+      <trans-unit id="2f2dbcb0eb15b1bc3b1222eb02d1e469">
+        <source>A combination rule only sets the GARAN label. Put software updates and repair in a product, brand or category rule.</source>
+        <target>Reguła kombinacji ustawia tylko etykietę GARAN. Aktualizacje oprogramowania i naprawę ustaw w regule produktu, marki lub kategorii.</target>
+      </trans-unit>
+      <trans-unit id="9cb2034f7cfc4db881b42aad562d5894">
+        <source>A combination rule needs GARAN years.</source>
+        <target>Reguła kombinacji wymaga podania lat GARAN.</target>
+      </trans-unit>
+      <trans-unit id="cd8e6ba6d0f26b1aad4fe6b7f5eef698">
+        <source>Proof for each order</source>
+        <target>Dowód dla każdego zamówienia</target>
+      </trans-unit>
+      <trans-unit id="f2ade942e32b75e5b0a987aa6d01a674">
+        <source>Each order keeps what the customer saw about the guarantee when buying: the official notice file, where it appeared, the GARAN label and the software updates and repair information. You will find it on the order page, ready to download if the customer makes a claim.</source>
+        <target>Każde zamówienie zachowuje to, co klient widział o gwarancji przy zakupie: plik oficjalnego zawiadomienia, miejsce, w którym się pojawiło, etykietę GARAN oraz informacje o aktualizacjach oprogramowania i naprawie. Znajdziesz to na stronie zamówienia, gotowe do pobrania, jeśli klient złoży reklamację.</target>
+      </trans-unit>
+      <trans-unit id="8bbffffca6b7a96a3d1704706ff506df">
+        <source>Download all records (CSV)</source>
+        <target>Pobierz wszystkie zapisy (CSV)</target>
+      </trans-unit>
+      <trans-unit id="165646bd9ab137bda66b9f4c34c01e60">
+        <source>Guarantee information shown to the customer</source>
+        <target>Informacje o gwarancji pokazane klientowi</target>
+      </trans-unit>
+      <trans-unit id="9c3419f2c910c9558729414e2ef28cfd">
+        <source>This order has no record. Orders placed before version 1.4.0 of the module, or while it was uninstalled, have none.</source>
+        <target>To zamówienie nie ma zapisu. Nie mają go zamówienia złożone przed wersją 1.4.0 modułu ani wtedy, gdy moduł był odinstalowany.</target>
+      </trans-unit>
+      <trans-unit id="61473bf2a50d980b5e774998d2a42beb">
+        <source>Saved when the order was placed. Keep it as proof if the customer makes a claim.</source>
+        <target>Zapisane w chwili złożenia zamówienia. Zachowaj to jako dowód, jeśli klient złoży reklamację.</target>
+      </trans-unit>
+      <trans-unit id="9b32eeae839d7977eb3bf424420dee96">
+        <source>EU harmonised notice</source>
+        <target>Zharmonizowane zawiadomienie UE</target>
+      </trans-unit>
+      <trans-unit id="012500212001149a5a5e29822bc3fc5c">
+        <source>Official file</source>
+        <target>Oficjalny plik</target>
+      </trans-unit>
+      <trans-unit id="48c035ff8acac859fdd5e74eef80b71e">
+        <source>View it</source>
+        <target>Zobacz</target>
+      </trans-unit>
+      <trans-unit id="0f2c39f5d560a3336069b5d5ff3180a1">
+        <source>The module now serves a different file. The fingerprint below identifies the one this customer saw.</source>
+        <target>Moduł wyświetla teraz inny plik. Odcisk poniżej identyfikuje ten, który widział ten klient.</target>
+      </trans-unit>
+      <trans-unit id="c1f33de855fc691806ea86fc4492b5f8">
+        <source>Not shown</source>
+        <target>Niepokazane</target>
+      </trans-unit>
+      <trans-unit id="3fa171a1627b3c16dffceaca0e2c3b7a">
+        <source>Shown to the customer</source>
+        <target>Pokazane klientowi</target>
+      </trans-unit>
+      <trans-unit id="9ca926d48dce94258d34618658c6eb4f">
+        <source>Nothing was shown to this customer</source>
+        <target>Temu klientowi nic nie pokazano</target>
+      </trans-unit>
+      <trans-unit id="b1c1d84a65180d5912b2dee38a48d6b5">
+        <source>Module version</source>
+        <target>Wersja modułu</target>
+      </trans-unit>
+      <trans-unit id="4f8c27a0ec94806d7dce0f78e3d24fef">
+        <source>Saved on</source>
+        <target>Data zapisu</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="a7229d53fd884d6ff7ed36f861b187a6">
+        <source>Notice on the product page</source>
+        <target>Zawiadomienie na karcie produktu</target>
+      </trans-unit>
+      <trans-unit id="7257a98c4a70d26b478dfa28c48d6794">
+        <source>Software updates and repair</source>
+        <target>Aktualizacje oprogramowania i naprawa</target>
+      </trans-unit>
+      <trans-unit id="7af30973563d3f59d64db47f64f83152">
+        <source>%years% years</source>
+        <target>Liczba lat: %years%</target>
+      </trans-unit>
+      <trans-unit id="61b8c35897f3cd6a404971915d37630b">
+        <source>Download this record (CSV)</source>
+        <target>Pobierz ten zapis (CSV)</target>
+      </trans-unit>
+      <trans-unit id="61b963b47d1ff667e335af5ab7590cab">
+        <source>EU notice on the product page</source>
+        <target>Zawiadomienie UE na karcie produktu</target>
+      </trans-unit>
+      <trans-unit id="45b3c4f5985c243ae49fb99aed8bd39c">
+        <source>EU notice at checkout</source>
+        <target>Zawiadomienie UE w procesie zamówienia</target>
+      </trans-unit>
+      <trans-unit id="cdddcb4a33376e4b4944c5a7c77fef2b">
+        <source>GARAN label on the product page</source>
+        <target>Etykieta GARAN na karcie produktu</target>
+      </trans-unit>
+      <trans-unit id="9641e3fd70ff78e271b50ce9da5cd09a">
+        <source>GARAN label just before the order button</source>
+        <target>Etykieta GARAN tuż przed przyciskiem zamówienia</target>
+      </trans-unit>
+      <trans-unit id="5cddab7e16fdec1146b383608d4f8a81">
+        <source>Software updates and repair on the product page</source>
+        <target>Aktualizacje oprogramowania i naprawa na karcie produktu</target>
+      </trans-unit>
+      <trans-unit id="2110cc82e14aa2e01a605307eeae3612">
+        <source>EU notice in the order confirmation email</source>
+        <target>Zawiadomienie UE w e-mailu z potwierdzeniem zamówienia</target>
+      </trans-unit>
+      <trans-unit id="0f414257d23a009754d4ebb620fa23a2">
+        <source>Notice and GARAN labels attached to the order confirmation email</source>
+        <target>Zawiadomienie i etykiety GARAN w załączniku e-maila z potwierdzeniem zamówienia</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
