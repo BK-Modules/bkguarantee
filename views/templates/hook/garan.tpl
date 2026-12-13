@@ -14,6 +14,10 @@
  * La visualización anidada es la figura del propio anexo II (1030 x 162), donde el único campo
  * editable es «XX»: los años. El marco que la rodea es de la tienda, la figura no se toca.
  *
+ * Texto y tamaños de marca, modelo y años salen de BkGuaranteeLabelImage::fit(), la misma regla que
+ * la imagen del correo: con una marca o un modelo largos, o con años de tres cifras, encogen o se
+ * recortan para no pisarse ni salir de su hueco.
+ *
  * La pintan la ficha y, una por modelo, el último paso del checkout (garan-checkout.tpl);
  * `bkgaran_uid` tiene que ser único en la página, porque une el botón con su etiqueta.
  *}
@@ -36,9 +40,9 @@
   <figure class="bkgaran__full" id="bkgaran-full-{$bkgaran_uid|escape:'htmlall':'UTF-8'}"{if $bkgaran_nested} hidden{/if}>
     <img class="bkgaran__art" src="{$bkgaran_art|escape:'htmlall':'UTF-8'}" alt="{$bkgaran_alt|escape:'htmlall':'UTF-8'}" width="741" height="780" loading="lazy">
     <svg class="bkgaran__fields" viewBox="0 0 741 780" role="presentation" focusable="false">
-      <text class="bkgaran__brand" x="20" y="207">{$bkgaran_brand|escape:'htmlall':'UTF-8'}</text>
-      <text class="bkgaran__model" x="727" y="207" text-anchor="end">{$bkgaran_model|escape:'htmlall':'UTF-8'}</text>
-      <text class="bkgaran__years" x="22" y="414">{$bkgaran_years|intval}</text>
+      <text class="bkgaran__brand" x="20" y="207" style="font-size:{$bkgaran_field_size|intval}px">{$bkgaran_brand|escape:'htmlall':'UTF-8'}</text>
+      <text class="bkgaran__model" x="727" y="207" text-anchor="end" style="font-size:{$bkgaran_field_size|intval}px">{$bkgaran_model|escape:'htmlall':'UTF-8'}</text>
+      <text class="bkgaran__years" x="22" y="414" style="font-size:{$bkgaran_years_size|intval}px">{$bkgaran_years|intval}</text>
     </svg>
   </figure>
 </div>

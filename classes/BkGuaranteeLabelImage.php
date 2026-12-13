@@ -92,24 +92,38 @@ class BkGuaranteeLabelImage
     }
 
     /**
-     * Dónde y a qué tamaño va cada campo, con las medidas reales del texto en esta tipografía.
+     * Texto y tamaño de cada campo de la etiqueta, con las medidas reales del texto en la tipografía
+     * del arte. Es la única regla de maquetación: la usan la imagen del correo (layout()) y el SVG de
+     * la ficha y del checkout (garan.tpl recibe `brand`, `model`, `field_size` y `years_size`).
      *
      * INVARIANTE: ningún campo pisa a otro ni sale de su hueco del arte. Marca y modelo comparten la
      * fila: si no caben con FIELD_GAP entre ellos, encogen juntos hasta FIELD_MIN_SIZE y, si aun así no
      * caben, se recorta la marca con «…» (el modelo identifica el producto y solo se recorta si ni solo
-     * cabe en la fila). Los años
-     * encogen hasta caber en su caja, de uno a tres dígitos.
+     * cabe en la fila). Los años encogen hasta caber en su caja, de uno a tres dígitos.
      *
-     * @param array  $label     years, brand, model
-     * @param string $regular   Tipografía de marca y modelo
-     * @param string $extraBold Tipografía de los años
+     * Sin GD con TrueType o sin las tipografías no hay con qué medir: se devuelven los tamaños del arte.
      *
-     * @return array Cada campo: text, font, size (px), x, y (línea base)
+     * @param array $label years, brand, model
+     *
+     * @return array years, brand, model (ya recortados si hace falta), field_size, years_size (px)
      */
-    private static function layout(array $label, $regular, $extraBold)
+    public static function fit(array $label)
     {
-        $brand = (string) $label['brand'];
-        $model = (string) $label['model'];
+        $out = [
+            'years' => (int) $label['years'],
+            'brand' => (string) $label['brand'],
+            'model' => (string) $label['model'],
+            'field_size' => self::FIELD_SIZE,
+            'years_size' => self::YEARS_SIZE,
+        ];
+        $regular = self::font('Inter-Regular.ttf');
+        $extraBold = self::font('Inter-ExtraBold.ttf');
+        if (!function_exists('imagettfbbox') || $regular === null || $extraBold === null) {
+            return $out;
+        }
+
+        $brand = $out['brand'];
+        $model = $out['model'];
         $room = self::MODEL_X - self::BRAND_X - self::FIELD_GAP;
 
         $size = self::FIELD_SIZE;
@@ -129,7 +143,7 @@ class BkGuaranteeLabelImage
             }
         }
 
-        $years = (string) (int) $label['years'];
+        $years = (string) $out['years'];
         $yearsSize = self::YEARS_SIZE;
         $box = self::measure($yearsSize, $extraBold, $years);
         $scale = min(
@@ -139,13 +153,31 @@ class BkGuaranteeLabelImage
         );
         if ($scale < 1) {
             $yearsSize = floor($yearsSize * $scale);
-            $box = self::measure($yearsSize, $extraBold, $years);
         }
 
+        return ['brand' => $brand, 'model' => $model, 'field_size' => $size, 'years_size' => $yearsSize] + $out;
+    }
+
+    /**
+     * Dónde va cada campo en la imagen del correo, con el texto y los tamaños de fit().
+     *
+     * @param array  $label     years, brand, model
+     * @param string $regular   Tipografía de marca y modelo
+     * @param string $extraBold Tipografía de los años
+     *
+     * @return array Cada campo: text, font, size (px), x, y (línea base)
+     */
+    private static function layout(array $label, $regular, $extraBold)
+    {
+        $fit = self::fit($label);
+        $years = (string) $fit['years'];
+        $modelWidth = self::measure($fit['field_size'], $regular, $fit['model'])['width'];
+        $yearsLeft = self::measure($fit['years_size'], $extraBold, $years)['left'];
+
         return [
-            ['text' => $brand, 'font' => $regular, 'size' => $size, 'x' => self::BRAND_X, 'y' => self::FIELD_Y],
-            ['text' => $model, 'font' => $regular, 'size' => $size, 'x' => self::MODEL_X - $modelWidth, 'y' => self::FIELD_Y],
-            ['text' => $years, 'font' => $extraBold, 'size' => $yearsSize, 'x' => self::YEARS_X - $box['left'], 'y' => self::YEARS_Y],
+            ['text' => $fit['brand'], 'font' => $regular, 'size' => $fit['field_size'], 'x' => self::BRAND_X, 'y' => self::FIELD_Y],
+            ['text' => $fit['model'], 'font' => $regular, 'size' => $fit['field_size'], 'x' => self::MODEL_X - $modelWidth, 'y' => self::FIELD_Y],
+            ['text' => $years, 'font' => $extraBold, 'size' => $fit['years_size'], 'x' => self::YEARS_X - $yearsLeft, 'y' => self::YEARS_Y],
         ];
     }
 

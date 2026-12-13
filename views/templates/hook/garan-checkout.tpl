@@ -15,6 +15,8 @@
           bkgaran_years=$bkgaran_label.years
           bkgaran_brand=$bkgaran_label.brand
           bkgaran_model=$bkgaran_label.model
+          bkgaran_field_size=$bkgaran_label.field_size
+          bkgaran_years_size=$bkgaran_label.years_size
           bkgaran_uid=$bkgaran_label.uid}
       </li>
     {/foreach}

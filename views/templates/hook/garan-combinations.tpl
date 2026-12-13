@@ -15,6 +15,8 @@
           bkgaran_years=$bkgaran_variant.label.years
           bkgaran_brand=$bkgaran_variant.label.brand
           bkgaran_model=$bkgaran_variant.label.model
+          bkgaran_field_size=$bkgaran_variant.label.field_size
+          bkgaran_years_size=$bkgaran_variant.label.years_size
           bkgaran_uid=$bkgaran_variant.uid}
       {/if}
     </div>

@@ -424,7 +424,7 @@ class BkGuarantee extends Module
                 $key = $label === null ? '' : $label['years'] . '|' . $label['brand'] . '|' . $label['model'];
                 if (!isset($variants[$key])) {
                     $variants[$key] = [
-                        'label' => $label,
+                        'label' => $label === null ? null : BkGuaranteeLabelImage::fit($label),
                         'combinations' => [],
                         'current' => false,
                         'uid' => $idProduct . '-' . $placement . '-' . count($variants),
@@ -448,11 +448,14 @@ class BkGuarantee extends Module
         if ($label === null) {
             return '';
         }
+        $label = BkGuaranteeLabelImage::fit($label);
 
         $this->smarty->assign($this->garanVars() + [
-            'bkgaran_years' => (int) $label['years'],
+            'bkgaran_years' => $label['years'],
             'bkgaran_brand' => $label['brand'],
             'bkgaran_model' => $label['model'],
+            'bkgaran_field_size' => $label['field_size'],
+            'bkgaran_years_size' => $label['years_size'],
             'bkgaran_uid' => $idProduct . '-' . $placement,
         ]);
 
@@ -501,7 +504,7 @@ class BkGuarantee extends Module
 
             $key = $label['years'] . '|' . $label['brand'] . '|' . $label['model'];
             if (!isset($labels[$key])) {
-                $labels[$key] = $label + [
+                $labels[$key] = BkGuaranteeLabelImage::fit($label) + [
                     'uid' => 'checkout-' . $placement . '-' . count($labels),
                     'products' => [],
                 ];
