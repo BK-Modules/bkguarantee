@@ -17,15 +17,28 @@ class BkGuaranteeLabelImage
 {
     /** Arte oficial con los tres campos vaciados */
     const ART = 'views/img/garan-blank.png';
-    /** Las mismas coordenadas que usa el SVG del front, en el espacio del arte (741 x 780) */
+    /**
+     * Las mismas coordenadas y tamaños que usa el SVG del front, en píxeles del espacio del arte
+     * (741 x 780). GD mide la letra en puntos a 96 ppp: cada tamaño se convierte con PT_PER_PX antes
+     * de dibujar o medir, o la letra sale un tercio más grande que en la ficha.
+     */
     const BRAND_X = 20;
-    const BRAND_Y = 207;
     const MODEL_X = 727;
-    const MODEL_Y = 207;
+    const FIELD_Y = 207;
     const YEARS_X = 22;
     const YEARS_Y = 414;
     const FIELD_SIZE = 29;
     const YEARS_SIZE = 222;
+    const PT_PER_PX = 0.75;
+    /** Hueco mínimo entre marca y modelo, y tamaño por debajo del cual se recorta la marca */
+    const FIELD_GAP = 24;
+    const FIELD_MIN_SIZE = 18;
+    /**
+     * Caja libre de los años en el arte: de YEARS_X hasta el calendario y de la fila de marca y
+     * modelo hasta la línea base. Los años encogen hasta caber en ella.
+     */
+    const YEARS_MAX_RIGHT = 322;
+    const YEARS_MAX_TOP = 224;
     /** Calidad del JPEG: alta, porque el QR tiene que seguir leyéndose */
     const QUALITY = 92;
     /** Tope de etiquetas por pedido: un correo con veinte adjuntos no lo quiere nadie */
@@ -62,14 +75,10 @@ class BkGuaranteeLabelImage
             return null;
         }
 
-        imagettftext($image, self::FIELD_SIZE, 0, self::BRAND_X, self::BRAND_Y, $black, $regular, $label['brand']);
-
-        // El identificador del modelo va alineado a la derecha: se mide primero y se resta
-        $box = imagettfbbox(self::FIELD_SIZE, 0, $regular, $label['model']);
-        $modelWidth = $box[2] - $box[0];
-        imagettftext($image, self::FIELD_SIZE, 0, self::MODEL_X - $modelWidth, self::MODEL_Y, $black, $regular, $label['model']);
-
-        imagettftext($image, self::YEARS_SIZE, 0, self::YEARS_X, self::YEARS_Y, $black, $extraBold, (string) (int) $label['years']);
+        $layout = self::layout($label, $regular, $extraBold);
+        foreach ($layout as $text) {
+            imagettftext($image, $text['size'] * self::PT_PER_PX, 0, $text['x'], $text['y'], $black, $text['font'], $text['text']);
+        }
 
         // JPEG y no PNG: el arte viene de una foto y en PNG cada etiqueta pesa 400 kB, que en un
         // pedido con varios modelos convierte el correo en un ladrillo. La calidad se deja alta
@@ -80,6 +89,87 @@ class BkGuaranteeLabelImage
         imagedestroy($image);
 
         return $jpeg ?: null;
+    }
+
+    /**
+     * Dónde y a qué tamaño va cada campo, con las medidas reales del texto en esta tipografía.
+     *
+     * INVARIANTE: ningún campo pisa a otro ni sale de su hueco del arte. Marca y modelo comparten la
+     * fila: si no caben con FIELD_GAP entre ellos, encogen juntos hasta FIELD_MIN_SIZE y, si aun así no
+     * caben, se recorta la marca con «…» (el modelo identifica el producto y solo se recorta si ni solo
+     * cabe en la fila). Los años
+     * encogen hasta caber en su caja, de uno a tres dígitos.
+     *
+     * @param array  $label     years, brand, model
+     * @param string $regular   Tipografía de marca y modelo
+     * @param string $extraBold Tipografía de los años
+     *
+     * @return array Cada campo: text, font, size (px), x, y (línea base)
+     */
+    private static function layout(array $label, $regular, $extraBold)
+    {
+        $brand = (string) $label['brand'];
+        $model = (string) $label['model'];
+        $room = self::MODEL_X - self::BRAND_X - self::FIELD_GAP;
+
+        $size = self::FIELD_SIZE;
+        $needed = self::measure($size, $regular, $brand)['width'] + self::measure($size, $regular, $model)['width'];
+        if ($needed > $room) {
+            $size = max(self::FIELD_MIN_SIZE, floor($size * $room / $needed));
+        }
+        // Un modelo que ni solo cabe en la fila se recorta también: salirse del arte es peor.
+        while (self::measure($size, $regular, $model)['width'] > $room + self::FIELD_GAP && Tools::strlen($model) > 1) {
+            $model = rtrim(Tools::substr(rtrim($model, '…'), 0, -1)) . '…';
+        }
+        $modelWidth = self::measure($size, $regular, $model)['width'];
+        while ($brand !== '' && self::measure($size, $regular, $brand)['width'] + $modelWidth > $room) {
+            $brand = rtrim(Tools::substr(rtrim($brand, '…'), 0, -1)) . '…';
+            if ($brand === '…') {
+                $brand = '';
+            }
+        }
+
+        $years = (string) (int) $label['years'];
+        $yearsSize = self::YEARS_SIZE;
+        $box = self::measure($yearsSize, $extraBold, $years);
+        $scale = min(
+            1,
+            (self::YEARS_MAX_RIGHT - self::YEARS_X) / max(1, $box['width']),
+            (self::YEARS_Y - self::YEARS_MAX_TOP) / max(1, $box['ascent'])
+        );
+        if ($scale < 1) {
+            $yearsSize = floor($yearsSize * $scale);
+            $box = self::measure($yearsSize, $extraBold, $years);
+        }
+
+        return [
+            ['text' => $brand, 'font' => $regular, 'size' => $size, 'x' => self::BRAND_X, 'y' => self::FIELD_Y],
+            ['text' => $model, 'font' => $regular, 'size' => $size, 'x' => self::MODEL_X - $modelWidth, 'y' => self::FIELD_Y],
+            ['text' => $years, 'font' => $extraBold, 'size' => $yearsSize, 'x' => self::YEARS_X - $box['left'], 'y' => self::YEARS_Y],
+        ];
+    }
+
+    /**
+     * Medidas reales de un texto: ancho, alto sobre la línea base y margen izquierdo del primer glifo.
+     *
+     * @param float  $px
+     * @param string $font
+     * @param string $text
+     *
+     * @return array width, ascent, left (px)
+     */
+    private static function measure($px, $font, $text)
+    {
+        if ($text === '') {
+            return ['width' => 0, 'ascent' => 0, 'left' => 0];
+        }
+        $box = imagettfbbox($px * self::PT_PER_PX, 0, $font, $text);
+
+        return [
+            'width' => max($box[2], $box[4]) - min($box[0], $box[6]),
+            'ascent' => -min($box[5], $box[7]),
+            'left' => min($box[0], $box[6]),
+        ];
     }
 
     /**
